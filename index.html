@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acesso Material de Apoio Mentoria</title>
+<style>
+:root{--bg:#0b1220;--panel:#121b2e;--panel2:#18243c;--line:#24334f;--txt:#e8eefc;--mut:#8fa1c4;--acc:#f5b638;--acc2:#3b82f6;--ok:#22c55e}
+:root[data-theme=light]{--bg:#f4f6fb;--panel:#fff;--panel2:#eef2fa;--line:#dbe2f0;--txt:#14203a;--mut:#5b6b8c;--acc:#c7870a;--acc2:#2563eb;--ok:#16a34a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#0f2a5c,#0b1220 70%);padding:40px 0 28px;border-bottom:1px solid var(--line)}
+:root[data-theme=light] header{background:linear-gradient(135deg,#dbe8ff,#f4f6fb 70%)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tag{color:var(--acc);font-weight:700;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+h1{margin:6px 0 4px;font-size:clamp(26px,5vw,40px);line-height:1.15}
+header p{margin:0;color:var(--mut);max-width:620px}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:10px;padding:8px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--acc2)}
+.primary{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:600}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:130px}
+.stat b{display:block;font-size:22px}.stat span{color:var(--mut);font-size:13px}
+.bar{height:8px;background:var(--panel2);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0;border-bottom:1px solid var(--line)}
+.tools .wrap{display:flex;gap:10px;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:200px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.chip{padding:6px 14px;border-radius:99px;font-size:14px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#111;font-weight:700}
+section{margin:28px 0}
+h2{font-size:20px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;transition:.15s}
+.card:hover{transform:translateY(-2px);border-color:var(--acc2)}
+.card.done{border-color:var(--ok)}
+.ico{font-size:28px}
+.card h3{margin:0;font-size:16px;line-height:1.3}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.pill{background:var(--panel2);border-radius:99px;padding:2px 10px}
+.pill.part{color:var(--acc)}
+.acts{display:flex;gap:8px;margin-top:auto}
+.acts .btn,.acts button{flex:1;justify-content:center;font-size:14px}
+.check{position:absolute;top:12px;right:12px;display:none;color:var(--ok);font-weight:700;font-size:13px}
+.card.done .check{display:block}
+.card.hl{border:2px solid var(--acc);background:linear-gradient(160deg,var(--panel),var(--panel2));box-shadow:0 0 0 4px rgba(245,182,56,.12)}
+.card.hl .ico{font-size:36px}
+.new{position:absolute;top:12px;right:12px;background:var(--acc);color:#111;font-weight:800;font-size:12px;padding:2px 10px;border-radius:99px}
+.card.hl.done .check{top:40px}
+.empty{text-align:center;color:var(--mut);padding:40px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;z-index:20;padding:12px}
+#modal.on{display:flex;flex-direction:column}
+#modal .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;padding:6px 4px}
+#modal iframe{flex:1;border:0;border-radius:10px;background:#fff}
+footer{padding:30px 0 50px;color:var(--mut);text-align:center;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="tag">Mentoria · Concurso Polícia Civil TO · Banca CEBRASPE</div><button id="theme" title="Alternar tema">🌓 Tema</button></div>
+  <h1>Acesso Material de Apoio Mentoria</h1>
+  <p>Baixe os módulos, bônus, simulado e mapas mentais da mentoria. Use a busca e os filtros, e marque o que já estudou para acompanhar seu progresso.</p>
+  <div class="stats">
+    <div class="stat"><b id="sTotal">0</b><span>materiais</span></div>
+    <div class="stat"><b id="sDone">0</b><span>concluídos</span></div>
+    <div class="stat" style="flex:1;min-width:200px"><b id="sPct">0%</b><span>seu progresso</span><div class="bar"><i id="bar"></i></div></div>
+  </div>
+</div></header>
+
+<div class="tools"><div class="wrap">
+  <input type="search" id="q" placeholder="🔍 Buscar material (ex.: penal, redação, mapas)…">
+  <div class="chips" id="chips"></div>
+</div></div>
+
+<main class="wrap" id="main"></main>
+
+<div id="modal"><div class="hd"><b id="mt"></b><div><a class="btn primary" id="md" download>⬇ Baixar</a> <button id="mc">✕ Fechar</button></div></div><iframe id="fr" title="Visualização"></iframe></div>
+
+<footer class="wrap">Material exclusivo para alunos da mentoria. Proibida a reprodução ou distribuição.</footer>
+
+<script>
+// Para adicionar um novo arquivo, inclua uma linha aqui (arquivo, título, categoria, tamanho em MB, parcial).
+const FILES=[
+ {f:"PCTO-Mapas-Informatica-250.pdf",t:"250 Mapas Mentais de Informática — Foco CEBRASPE",c:"Destaque",mb:68.89,i:"💻",h:1,d:"CPU, redes, segurança, Windows, Office, navegadores e muito mais, direto ao que a banca cobra. Cada mapa traz: o que mais cai, macete, pegadinha e exemplo de questão."},
+ {f:"PCTO-Mapas-Raciocinio-Logico-250.pdf",t:"250 Mapas Mentais de Raciocínio Lógico — Foco CEBRASPE",c:"Destaque",mb:79.02,i:"🧠",h:1,d:"Proposições, sequências, matrizes e mais, com resolução passo a passo, macetes e pegadinhas no estilo da banca."},
+ {f:"PCTO-Modulo-01-Lingua-Portuguesa.pdf",t:"Módulo 01 — Língua Portuguesa",c:"Módulos",mb:14.2,i:"📘"},
+ {f:"PCTO-Modulo-02-Informatica-e-Investigacao-Digital.pdf",t:"Módulo 02 — Informática e Investigação Digital",c:"Módulos",mb:13.95,i:"💻"},
+ {f:"PCTO-Modulo-03-Raciocinio-Logico-Matematica-e-Estatistica.pdf",t:"Módulo 03 — Raciocínio Lógico, Matemática e Estatística",c:"Módulos",mb:7.24,i:"🧮"},
+ {f:"PCTO-Modulo-04-Direito-Penal-PARCIAL.pdf",t:"Módulo 04 — Direito Penal",c:"Módulos",mb:17.04,i:"⚖️",p:1},
+ {f:"PCTO-Modulo-05-Direito-Processual-Penal-PARCIAL.pdf",t:"Módulo 05 — Direito Processual Penal",c:"Módulos",mb:14.96,i:"🏛️",p:1},
+ {f:"PCTO-Modulo-06-Legislacao-Penal-Especial-PARCIAL.pdf",t:"Módulo 06 — Legislação Penal Especial",c:"Módulos",mb:14.12,i:"📜",p:1},
+ {f:"PCTO-Modulo-07-Direito-Constitucional-PARCIAL.pdf",t:"Módulo 07 — Direito Constitucional",c:"Módulos",mb:8.43,i:"🇧🇷",p:1},
+ {f:"PCTO-Modulo-08-Direito-Administrativo-PARCIAL.pdf",t:"Módulo 08 — Direito Administrativo",c:"Módulos",mb:6.6,i:"🏢",p:1},
+ {f:"PCTO-Modulo-09-Direitos-Humanos-PARCIAL.pdf",t:"Módulo 09 — Direitos Humanos",c:"Módulos",mb:6.1,i:"🕊️",p:1},
+ {f:"PCTO-Modulo-10-Legislacao-Tocantins-PARCIAL.pdf",t:"Módulo 10 — Legislação do Tocantins",c:"Módulos",mb:6.78,i:"📍",p:1},
+ {f:"PCTO-Modulo-11-Historia-Geografia-Tocantins.pdf",t:"Módulo 11 — História e Geografia do Tocantins",c:"Módulos",mb:4.85,i:"🌎"},
+ {f:"PCTO-Modulo-12-Contabilidade.pdf",t:"Módulo 12 — Contabilidade",c:"Módulos",mb:3.76,i:"📊"},
+ {f:"PCTO-Total-252-Mapas-Otimizado.pdf",t:"252 Mapas Mentais (coletânea completa)",c:"Mapas Mentais",mb:74.05,i:"🗺️"},
+ {f:"PCTO-Bonus-01-Simulado-da-Aprovacao-Caderno.pdf",t:"Bônus 01 — Simulado da Aprovação (Caderno)",c:"Simulado",mb:0.87,i:"📝"},
+ {f:"PCTO-Bonus-01-Simulado-da-Aprovacao-Gabarito.pdf",t:"Bônus 01 — Simulado da Aprovação (Gabarito)",c:"Simulado",mb:0.69,i:"✅"},
+ {f:"PCTO-Bonus-02-Redacao-Nota-Maxima.pdf",t:"Bônus 02 — Redação Nota Máxima",c:"Bônus",mb:1.88,i:"✍️"},
+ {f:"PCTO-Bonus-03-Pegadinhas-do-Cebraspe.pdf",t:"Bônus 03 — Pegadinhas do Cebraspe",c:"Bônus",mb:2.02,i:"🎯"},
+ {f:"PCTO-Bonus-04-Rota-da-Aprovacao.pdf",t:"Bônus 04 — Rota da Aprovação",c:"Bônus",mb:1.67,i:"🧭"}
+];
+const DESC={"Destaque":"⭐ Novidade! Mapas mentais focados no concurso da Polícia Civil do Tocantins, banca CEBRASPE.","Módulos":"Conteúdo das disciplinas do edital.","Mapas Mentais":"Revisão visual de todo o conteúdo.","Simulado":"Teste seu nível no estilo da banca.","Bônus":"Materiais extras para a sua preparação."};
+const ORDER=["Destaque","Módulos","Mapas Mentais","Simulado","Bônus"];
+let cat="Todos",term="",done={};
+try{done=JSON.parse(localStorage.getItem("pcto_done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("pcto_done",JSON.stringify(done))}catch(e){}};
+const $=s=>document.querySelector(s);
+const fmt=mb=>mb>=1?mb.toFixed(1).replace(".",",")+" MB":Math.round(mb*1024)+" KB";
+const url=f=>encodeURI(f);
+
+function chips(){
+  $("#chips").innerHTML=["Todos",...ORDER].map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+}
+function stats(){
+  const n=FILES.length,d=FILES.filter(x=>done[x.f]).length,p=Math.round(d/n*100);
+  $("#sTotal").textContent=n;$("#sDone").textContent=d;$("#sPct").textContent=p+"%";$("#bar").style.width=p+"%";
+}
+function render(){
+  const q=term.toLowerCase();
+  const list=FILES.filter(x=>(cat==="Todos"||x.c===cat)&&(x.t+" "+x.c).toLowerCase().includes(q));
+  let h="";
+  for(const c of ORDER){
+    const it=list.filter(x=>x.c===c); if(!it.length)continue;
+    h+=`<section><h2>${c==="Destaque"?"⭐ Em destaque — Mapas Mentais PC-TO / CEBRASPE":c}</h2><p class="sub">${DESC[c]}</p><div class="grid">`+it.map(x=>`
+      <article class="card ${done[x.f]?"done":""} ${x.h?"hl":""}">
+        <span class="check">✓ Concluído</span>
+        ${x.h?'<span class="new">⭐ NOVO</span>':""}
+        <div class="ico">${x.i}</div>
+        <h3>${x.t}</h3>
+        ${x.d?`<p style="margin:0;font-size:14px;color:var(--mut)">${x.d}</p>`:""}
+        <div class="meta"><span class="pill">PDF</span><span class="pill">${fmt(x.mb)}</span>${x.p?'<span class="pill part">Parcial</span>':""}</div>
+        <div class="acts">
+          <button data-v="${x.f}">👁 Visualizar</button>
+          <a class="btn primary" href="${url(x.f)}" download data-d="${x.f}">⬇ Baixar</a>
+        </div>
+        <label style="font-size:13px;color:var(--mut);cursor:pointer"><input type="checkbox" data-k="${x.f}" ${done[x.f]?"checked":""}> Marcar como estudado</label>
+      </article>`).join("")+`</div></section>`;
+  }
+  $("#main").innerHTML=h||'<div class="empty">Nenhum material encontrado.</div>';
+  stats();
+}
+$("#chips").onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;chips();render()}};
+$("#q").oninput=e=>{term=e.target.value;render()};
+$("#main").onclick=e=>{
+  const v=e.target.dataset.v;
+  if(v){const x=FILES.find(z=>z.f===v);$("#mt").textContent=x.t;$("#fr").src=url(v);$("#md").href=url(v);$("#modal").classList.add("on")}
+};
+$("#main").onchange=e=>{const k=e.target.dataset.k;if(k){done[k]=e.target.checked;save();render()}};
+$("#main").addEventListener("click",e=>{const d=e.target.closest("[data-d]");if(d){done[d.dataset.d]=true;save();setTimeout(render,400)}});
+$("#mc").onclick=()=>{$("#modal").classList.remove("on");$("#fr").src="about:blank"};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#mc").click()});
+$("#theme").onclick=()=>{const r=document.documentElement,l=r.dataset.theme==="light";r.dataset.theme=l?"dark":"light";try{localStorage.setItem("pcto_theme",r.dataset.theme)}catch(e){}};
+try{const t=localStorage.getItem("pcto_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+chips();render();
+</script>
+</body>
+</html>
