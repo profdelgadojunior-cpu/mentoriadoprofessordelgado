@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="theme-color" content="#07090c">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa Mental · Legislação Especial PC-TO</title>
+<style>
+:root{--bg:#0a0c0f;--card:#12161b;--line:#2a313a;--tx:#e9edf2;--mut:#98a2ae;--gold:#e0b341;--blue:#3b82f6;--red:#ef5350;--grn:#3fbf7f;--yel:#facc15}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1000px 500px at 50% -10%,#2a2108 0,transparent 60%),var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+header{display:flex;gap:12px;align-items:center}
+.k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{margin:2px 0;font-size:24px;line-height:1.15}
+.mut{color:var(--mut);font-size:13px}
+.tools{position:sticky;top:0;z-index:5;background:rgba(10,12,15,.92);backdrop-filter:blur(6px);padding:10px 0;margin:12px 0 4px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.tools input{flex:1 1 180px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#11151a;color:var(--tx);font-size:15px}
+.chip{border:1px solid var(--line);background:#141920;color:var(--tx);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--gold);color:#1b1404;border-color:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin:8px 0 14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.prog{height:6px;background:#1e242c;border-radius:9px;overflow:hidden;margin-top:6px}.prog b{display:block;height:100%;background:linear-gradient(90deg,#8a6a14,var(--gold));width:0;transition:width .3s}
+.root{text-align:center;margin:6px auto 0;max-width:520px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#1d1808,#12161b);border:2px solid var(--gold);box-shadow:0 0 40px rgba(224,179,65,.15)}
+.root h2{margin:0;font-size:20px}.root p{margin:4px 0 0}
+.trunk{width:2px;height:22px;background:var(--gold);margin:0 auto}
+.laws{display:grid;gap:18px}
+@media(min-width:860px){.laws{grid-template-columns:1fr 1fr}}
+.law{border:1px solid var(--line);border-radius:18px;padding:14px;background:rgba(18,22,27,.7);position:relative}
+.law>h3{margin:0 0 2px;font-size:18px;color:#93c5fd}
+.law>.mut{margin-bottom:10px}
+.br{position:relative;margin:10px 0 0 14px;padding-left:16px;border-left:2px solid var(--c)}
+.br::before{content:"";position:absolute;left:-14px;top:22px;width:14px;height:2px;background:var(--c)}
+.node{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#151a21;border:1px solid var(--line);border-left:5px solid var(--c);color:var(--tx);border-radius:12px;padding:11px 12px;cursor:pointer;font:inherit}
+.node b{flex:1;font-size:15px}
+.node small{color:var(--mut);font-size:12px;display:block;font-weight:500}
+.node .ar{transition:transform .2s;color:var(--mut)}
+.br.open .node .ar{transform:rotate(90deg)}
+.node .ok{font-size:12px;padding:2px 8px;border-radius:99px;background:#123524;color:#9ff0c4;display:none}
+.br.done .node .ok{display:inline-block}
+.leaves{display:none;padding:6px 0 2px 10px}
+.br.open .leaves{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+.lf{position:relative;margin:8px 0;padding:9px 11px;border-radius:10px;background:#0f1318;border:1px solid var(--line);font-size:14px}
+.lf::before{content:"";position:absolute;left:-11px;top:17px;width:10px;height:2px;background:var(--line)}
+.lf.r{border-color:#14532d;background:#0c1a12}.lf.r .t{color:#86efac}
+.lf.p{border-color:#7f1d1d;background:#1d0d0d}.lf.p .t{color:#fca5a5}
+.lf.a{border-color:#713f12;background:#1c160a}.lf.a .t{color:#fde68a}
+.lf .t{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px}
+.lf b{color:#fff}
+.rev .lf b{color:transparent;background:#3a3f47;border-radius:4px;cursor:pointer;user-select:none;transition:.2s}
+.rev .lf b.show{color:#1b1404;background:var(--gold)}
+.acts{display:flex;gap:8px;margin:8px 0 4px}
+.acts button{font-size:12px;padding:7px 10px}
+mark{background:#facc15;color:#000;border-radius:3px;padding:0 2px}
+.hid{display:none!important}
+.fut{text-align:center;font-size:17px;font-weight:800;color:var(--gold);padding:16px;border:1px dashed #8a6a14;border-radius:14px;margin-top:22px}
+footer{color:var(--mut);font-size:12px;margin-top:24px;line-height:1.6}
+footer a{color:var(--gold)}
+</style>
+</head>
+<body><a href="../" style="display:block;background:#07090c;border-bottom:3px solid #ffd028;color:#ffd028;font:700 16px/1 Inter,system-ui,sans-serif;padding:16px;text-decoration:none">← Voltar à Plataforma da Mentoria</a>
+<div class="wrap">
+<header>
+ <svg width="50" height="58" viewBox="0 0 56 64" aria-hidden="true"><path d="M28 2 52 11v20c0 15-10 26-24 31C14 57 4 46 4 31V11Z" fill="#1d1808" stroke="#e0b341" stroke-width="3"/><path d="m28 18 4.4 9 9.6 1.3-7 6.7 1.7 9.6L28 40l-8.7 4.6 1.7-9.6-7-6.7 9.6-1.3Z" fill="#e0b341"/></svg>
+ <div><div class="k">Mentoria Delgado Júnior · PC-TO 2027</div><h1>Mapa Mental · Legislação Especial</h1><div class="mut">Lei nº 3.461/2019 (Estatuto) e Lei nº 2.887/2014 (PCCS dos Peritos Oficiais) · atualizado até dezembro de 2026</div></div>
+</header>
+
+<div class="tools">
+ <input id="q" type="search" placeholder="Buscar: posse, 70%, suspensão, perito…">
+ <button class="chip" id="all">Abrir tudo</button>
+ <button class="chip" id="rev">🧠 Modo revisão</button>
+ <div style="flex-basis:100%"><span class="mut" id="pt"></span><div class="prog"><b id="pb"></b></div></div>
+</div>
+<div class="legend"><span><i style="background:var(--grn)"></i>Regra · cai na prova</span><span><i style="background:var(--red)"></i>Pegadinha</span><span><i style="background:var(--yel)"></i>Atenção</span><span><i style="background:var(--blue)"></i>Tema</span></div>
+
+<div class="root"><div class="k">Tema central</div><h2>⚖️ Legislação Especial PC-TO</h2><p class="mut">Item do edital: Estatuto + PCCS dos Peritos Oficiais</p></div>
+<div class="trunk"></div>
+<div class="laws" id="laws"></div>
+
+<div class="fut">💪 Você consegue chegar lá, futuro investigador policial!</div>
+
+<footer><b>Como usar:</b> toque em um ramo para abrir. No <b>modo revisão</b>, as palavras-chave ficam ocultas: tente lembrar e toque para conferir. Marque "Dominei" e acompanhe o progresso.<br><br>
+<b>Fontes:</b> Lei estadual nº 3.461/2019, texto compilado da AL-TO, com as Leis nº 3.608/2019, 3.789/2021 e 4.653/2025 (DOE nº 6.795, de 11/4/2025) · Lei estadual nº 2.887/2014 (DOE nº 4.157, de 27/6/2014), texto compilado da AL-TO, com as Leis nº 3.174/2016, 3.370/2018, 3.371/2018, 3.906/2022, 4.671/2025, 4.948/2025 e 5.032/2026 – <a href="https://al.to.leg.br/arquivo/58971" target="_blank" rel="noopener">al.to.leg.br/arquivo/58971</a>.<br>
+Material da Mentoria Prof. Delgado Júnior (@prof.delgadojunior_oficial), sem caráter oficial e sem vínculo com a Polícia Civil do Tocantins. Em caso de divergência, prevalece o texto publicado no Diário Oficial.</footer>
+</div>
+
+<script>
+const D=[
+{lei:'Lei nº 3.461/2019 · Estatuto da Polícia Civil do TO', sub:'Atualizado pela Lei nº 4.653/2025', br:[
+ {n:'Cargos e hierarquia',a:'arts. 1º a 4º',c:'#3b82f6',l:[
+  ['r','Cargos efetivos (art. 2º)','<b>Delegado</b>, <b>oficial investigador</b>, <b>agente de necrotomia</b>, <b>papiloscopista</b>, <b>perito oficial</b> e apoio administrativo policial.'],
+  ['r','Natureza policial (art. 3º)','Privativa dos incisos <b>I a V</b>; o apoio administrativo (VI) não é cargo policial.'],
+  ['a','Lei nº 4.653/2025','<b>Extinguiu agente e escrivão</b>; ocupantes aproveitados como <b>oficial investigador</b>, mantidas classe e referência. Curso de formação após <b>3 anos</b> da publicação (11/4/2025).'],
+  ['r','Hierarquia (art. 4º)','Classe superior precede; na mesma categoria, o <b>mais antigo</b> precede. A <b>função prevalece sobre o cargo</b>.'],
+  ['p','Pegadinha','PDFs antigos ainda listam agente e escrivão. Vale a redação da <b>Lei nº 4.653/2025</b>.']]},
+ {n:'Ingresso e estágio',a:'arts. 5º a 22',c:'#06b6d4',l:[
+  ['r','Concurso','Validade de até <b>2 anos</b>, prorrogável uma vez. PcD: até <b>5%</b> das vagas. Delegado: provas e títulos com a <b>OAB</b>.'],
+  ['r','Posse','Até <b>30 dias</b> da publicação, prorrogáveis por mais <b>30</b>. Quem dá posse: <b>Secretário da Segurança Pública</b>.'],
+  ['r','Exercício e jornada','Exercício em <b>15 dias</b> da posse; na remoção, <b>10 dias</b> com deslocamento. Jornada de até <b>40 h</b>, de 6 a 8 h por dia.'],
+  ['r','Estágio probatório','<b>3 anos</b>, aprovação com média de <b>70%</b>. Reprova quem tiver mais de <b>45 faltas</b> intercaladas não justificadas.'],
+  ['p','Pegadinha','A investidura ocorre com a <b>posse</b>, não com a nomeação; e as <b>férias não suspendem</b> o estágio.']]},
+ {n:'Estabilidade e vacância',a:'arts. 23 a 38',c:'#8b5cf6',l:[
+  ['r','Perda do cargo do estável','<b>Sentença transitada em julgado</b>, <b>PAD</b> com ampla defesa ou <b>avaliação periódica</b> insuficiente.'],
+  ['r','Provimento derivado','Readaptação (remanejamento por até <b>24 meses</b>), reversão, <b>reintegração</b> com todas as vantagens, recondução e disponibilidade.'],
+  ['a','Vacância','Não se exonera quem está em <b>férias</b> ou <b>licença-saúde</b>, nem, mesmo a pedido, quem responde a <b>PAD</b>.'],
+  ['p','Pegadinha','Disponibilidade é com subsídio <b>proporcional</b>, nunca integral.']]},
+ {n:'Subsídio, auxílios e férias',a:'arts. 39 a 58',c:'#10b981',l:[
+  ['r','Subsídio','<b>Parcela única</b>; consignações facultativas até <b>30%</b>; reposições em parcelas de até <b>10%</b>.'],
+  ['r','Diárias e ajuda de custo','Diária <b>antecipada</b>, metade sem pernoite. Ajuda de custo limitada a <b>2 meses</b> de subsídio.'],
+  ['r','Auxílios','Funeral pago em <b>48 h</b>. Natalidade: <b>+50%</b> no parto múltiplo, só a <b>um dos pais</b>.'],
+  ['r','Férias','30 dias, acumuláveis até <b>2 períodos</b>, em até <b>2 etapas</b>; <b>nunca</b> convertidas em dinheiro; 1/3 sem pedido.'],
+  ['p','Pegadinha','Natalidade: <b>um</b> dos pais. Salário-família: <b>ambos</b> podem receber.']]},
+ {n:'Licenças e afastamentos',a:'arts. 59 a 84',c:'#f59e0b',l:[
+  ['r','Saúde e família','Licença-saúde acima de <b>3 dias</b>: junta médica. Doença em família: integral até <b>3 meses</b>, 2/3 até 12, metade depois.'],
+  ['r','Maternidade','Gestante: <b>180 dias</b>. Amamentação: <b>1 hora</b> por jornada até 6 meses. Pai: <b>8 dias</b>.'],
+  ['r','Servidor estável','Capacitação: até <b>3 meses</b> a cada <b>quinquênio</b>. Interesses particulares: até <b>3 anos</b>, sem subsídio.'],
+  ['p','Pegadinha','Capacitação <b>não acumula</b>; atividade política é <b>sem subsídio</b>.']]},
+ {n:'Regime disciplinar',a:'arts. 85 a 108',c:'#ef4444',l:[
+  ['r','Três esferas','Civil, penal e administrativa, <b>independentes</b>. Absolvição penal só repercute se <b>negar o fato ou a autoria</b>.'],
+  ['r','Transgressão','A <b>tentativa</b> já configura e não é preciso demonstrar <b>prejuízo</b>.'],
+  ['r','Escada das penas','Advertência → suspensão (máx. <b>90 dias</b>, conversível em multa de <b>25%</b>/dia) → demissão.'],
+  ['a','Demissão','Abandono: mais de <b>30 dias consecutivos</b>. Inassiduidade: <b>60 dias intercalados</b> em 12 meses.'],
+  ['p','Pegadinha','Absolvição por <b>falta de provas</b> não afasta a punição administrativa.']]},
+ {n:'Competência e prescrição',a:'arts. 109 a 125',c:'#ec4899',l:[
+  ['r','Quem aplica','Corregedor-Geral: advertência e suspensão até <b>40 dias</b>. Secretário: suspensão de <b>41 a 90</b>. Governador: <b>demissão</b>.'],
+  ['r','Prescrição','<b>5 anos</b> (demissão), <b>2 anos</b> (suspensão), <b>180 dias</b> (advertência).'],
+  ['a','Afastamento preventivo','Até <b>60 dias</b>, prorrogáveis; <b>obrigatório</b> em corrupção.'],
+  ['p','Pegadinha','A prescrição conta da data em que o fato se tornou <b>conhecido</b> pela autoridade, não da data do fato.']]},
+ {n:'Procedimentos e recursos',a:'arts. 126 a 242',c:'#a855f7',l:[
+  ['r','Regras','Denúncia <b>anônima</b> não é apurada (pode ser verificada). Intimação por aplicativo: resposta em <b>24 h</b>.'],
+  ['r','Ritos','Sumário em <b>30 dias</b>. Sindicância decisória: suspensão até <b>90 dias</b>. PAD: até <b>3 testemunhas</b> por acusado.'],
+  ['r','Recursos','Reconsideração: <b>5 dias úteis</b>. Recurso ordinário: <b>15 dias</b>. Revisão: a qualquer tempo e <b>nunca agrava</b>.'],
+  ['p','Pegadinha','O limite de 30 dias de suspensão na sindicância é da <b>Lei nº 8.112/1990</b>, não do Estatuto.']]},
+ {n:'Garantias e oficial investigador',a:'arts. 243 a 263',c:'#e0b341',l:[
+  ['r','Prerrogativas','Irredutibilidade de subsídio, <b>custódia especial</b>, livre ingresso em serviço e atuar <b>sem revelar</b> a condição de policial.'],
+  ['r','Oficial investigador','<b>Nível superior em qualquer área</b> + curso de formação + <b>CNH</b>. Referências de <b>A a L</b>, sem o K.'],
+  ['a','Datas e prazos','Prazos em <b>dias corridos</b>. Dia do policial civil (TO): <b>21 de abril</b>.'],
+  ['p','Pegadinha','A exceção aos dias corridos é a <b>reconsideração</b> (5 dias úteis).']]}
+]},
+{lei:'Lei nº 2.887/2014 · PCCS dos Peritos Oficiais', sub:'Anexos alterados até a Lei nº 5.032/2026', br:[
+ {n:'Objeto e conceitos',a:'arts. 1º a 5º',c:'#3b82f6',l:[
+  ['r','Objeto','Institui o <b>PCCS dos Peritos Oficiais</b>. Lei de <b>26/6/2014</b>, publicada e em vigor em <b>27/6/2014</b>.'],
+  ['r','Conceitos (art. 3º)','Subsídio: <b>parcela única</b>, salvo verbas indenizatórias. Referência: <b>letras</b>.'],
+  ['r','Função pericial (art. 4º)','<b>Hierarquia e disciplina</b>; serviço <b>essencial à persecução criminal</b>.'],
+  ['p','Pegadinha','Horizontal = <b>próxima referência, mesma classe</b>. Vertical = <b>próxima classe, mesma referência</b>.']]},
+ {n:'O cargo de Perito Oficial',a:'Anexo I · arts. 14 a 17',c:'#06b6d4',l:[
+  ['r','Quantitativo','<b>309 cargos</b> (Lei nº 4.948/2025); antes, 284. Jornada de <b>40 h</b>.'],
+  ['r','Requisitos','<b>Curso superior</b> na área + <b>curso de formação</b> na área + <b>CNH</b>.'],
+  ['r','Atribuições','Laudos, preservação do local e coleta de vestígios na <b>cadeia de custódia</b>, sigilo, plantões e estatísticas periciais.'],
+  ['p','Pegadinha','<b>Perito Criminal</b> e <b>Médico Legista</b> foram extintos e enquadrados <b>automaticamente</b> como Perito Oficial.']]},
+ {n:'Áreas periciais',a:'Anexo II · 15 áreas',c:'#10b981',l:[
+  ['r','As maiores','Área 15, <b>qualquer graduação</b>: <b>100</b> cargos. Área 14, <b>Medicina</b>: <b>92</b>.'],
+  ['r','Destaques','Área 3: <b>computação e mídias digitais</b>. Área 11: <b>Fonoaudiologia</b>. Área 12: <b>Odontologia</b>. Área 1: <b>Contábeis</b>.'],
+  ['a','A menor','Área 10, <b>Geologia e Minas</b> (garimpos): só <b>2</b> cargos.']]},
+ {n:'Progressões',a:'arts. 6º e 7º',c:'#f59e0b',l:[
+  ['r','Regra geral','<b>Alternadas</b>, a <b>horizontal antes</b> da vertical; nunca juntas no mesmo exercício. Efeito financeiro no <b>mês seguinte</b> à habilitação.'],
+  ['r','Horizontal','<b>3 anos</b> na referência e média de pelo menos <b>70%</b> nas <b>duas últimas</b> avaliações (9 critérios).'],
+  ['r','Vertical','3 anos na classe + <b>merecimento do Conselho Superior</b> + curso de <b>aperfeiçoamento, especialização ou superior de polícia</b>.'],
+  ['a','Regras especiais','<b>6 anos</b> sem evolução → horizontal automática. Aprovado no estágio → referência <b>B</b>.']]},
+ {n:'Vedações e interstício',a:'arts. 7º e 8º',c:'#ef4444',l:[
+  ['r','Vedações (art. 8º)','Mais de <b>5 faltas</b> injustificadas, <b>suspensão</b>, destituição em PAD, <b>estágio probatório</b>, cumprimento de pena, impedimento pelo Conselho Superior.'],
+  ['a','Não conta no interstício','Licença para <b>interesses particulares</b>, atividade política ou cônjuge; estudo; serviço <b>fora da segurança pública</b>.'],
+  ['r','Não prejudica','<b>Cargo em comissão</b> ou função de confiança na <b>segurança pública</b>.'],
+  ['p','Pegadinha','Perde a progressão o condenado por sentença <b>irrecorrível</b> em processo iniciado antes da evolução.']]},
+ {n:'Gestão e transição',a:'arts. 9º a 18 · Anexo III',c:'#e0b341',l:[
+  ['r','Avaliação','Gerida pela <b>Secretaria da Administração</b> com a <b>Segurança Pública</b>; o <b>Conselho Superior</b> dirige as progressões.'],
+  ['r','Dispensa da avaliação','Perito em <b>mandato classista</b> ou <b>mandato eletivo</b>.'],
+  ['a','Tabelas','Referências de <b>A a L, sem K</b>; topo: <b>Classe Especial</b>. Valores atualizados pela <b>Lei nº 5.032/2026</b>.'],
+  ['r','Transição','Interstício contado de <b>1º/1/2014</b>; 2012-2013 <b>sem efeito financeiro</b>.']]}
+]}];
+const T={r:'✅ Cai na prova',p:'🚨 Pegadinha',a:'⚠️ Atenção'};
+let done={};try{done=JSON.parse(localStorage.getItem('mentoria-mapa-leg')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('mentoria-mapa-leg',JSON.stringify(done))}catch(e){}}
+const total=D.reduce((a,x)=>a+x.br.length,0);
+function prog(){const n=Object.values(done).filter(Boolean).length;document.getElementById('pt').textContent=`Dominei ${n} de ${total} ramos`;document.getElementById('pb').style.width=(n/total*100)+'%';}
+const L=document.getElementById('laws');
+L.innerHTML=D.map((x,i)=>`<section class="law"><h3>${x.lei}</h3><div class="mut">${x.sub}</div>${x.br.map((b,j)=>{const id=i+'-'+j;return `<div class="br${done[id]?' done':''}" style="--c:${b.c}" data-id="${id}"><button class="node"><span class="ar">▶</span><b>${b.n}<small>${b.a}</small></b><span class="ok">✓ Dominei</span></button><div class="leaves">${b.l.map(f=>`<div class="lf ${f[0]}"><span class="t">${T[f[0]]}${f[1]==="Pegadinha"?"":" · "+f[1]}</span><span class="tx">${f[2]}</span></div>`).join('')}<div class="acts"><button class="chip dom">${done[id]?'Desmarcar':'✓ Dominei este ramo'}</button></div></div></div>`}).join('')}</section>`).join('');
+L.querySelectorAll('.br').forEach(br=>{
+ br.querySelector('.node').onclick=()=>br.classList.toggle('open');
+ br.querySelector('.dom').onclick=e=>{const id=br.dataset.id;done[id]=!done[id];br.classList.toggle('done',done[id]);e.target.textContent=done[id]?'Desmarcar':'✓ Dominei este ramo';save();prog();};
+});
+L.addEventListener('click',e=>{if(e.target.tagName==='B'&&e.target.closest('.lf')&&document.body.classList.contains('rev'))e.target.classList.toggle('show');});
+let all=false;document.getElementById('all').onclick=e=>{all=!all;L.querySelectorAll('.br').forEach(b=>b.classList.toggle('open',all));e.target.textContent=all?'Fechar tudo':'Abrir tudo';};
+document.getElementById('rev').onclick=e=>{document.body.classList.toggle('rev');e.target.classList.toggle('on');L.querySelectorAll('.lf b.show').forEach(b=>b.classList.remove('show'));};
+const orig=new Map();L.querySelectorAll('.tx').forEach(t=>orig.set(t,t.innerHTML));
+document.getElementById('q').oninput=e=>{const q=e.target.value.trim().toLowerCase();
+ L.querySelectorAll('.br').forEach(br=>{let hit=!q||br.querySelector('.node').textContent.toLowerCase().includes(q);
+  br.querySelectorAll('.tx').forEach(t=>{const h=orig.get(t);t.innerHTML=h;if(q&&t.textContent.toLowerCase().includes(q)){hit=true;
+   const w=document.createTreeWalker(t,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+   ns.forEach(n=>{const i=n.data.toLowerCase().indexOf(q);if(i>=0){const m=document.createElement('mark');const r=n.splitText(i);r.splitText(q.length);m.textContent=r.data;r.replaceWith(m);}});}});
+  br.classList.toggle('hid',!hit);br.classList.toggle('open',!!q&&hit);});};
+prog();
+</script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="theme-color" content="#07090c">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAF · Oficial Investigador PC-TO 2027 · Mentoria Delgado Júnior</title>
+<link rel="stylesheet" href="fontes.css">
+<style>
+:root{--bg:#07090c;--card:#11161d;--card2:#161d26;--line:#253040;--tx:#e9edf2;--mu:#93a1b3;--gold:#e0b341;--gold2:#f6d77a;--ok:#22c55e;--bad:#ef4444;--blue:#38bdf8;--rose:#f472b6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1a1406 0,transparent 60%),var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow",Inter,sans-serif;letter-spacing:.3px}
+h2{font-size:30px;margin:0 0 4px;text-transform:uppercase}
+h3{font-size:22px;margin:0 0 6px;text-transform:uppercase}
+.kick{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.mu{color:var(--mu)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px}
+header.card{display:flex;gap:18px;align-items:center}
+header h1{margin:2px 0;font-size:40px;line-height:1;text-transform:uppercase}
+header h1 span{color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,9,12,.92);backdrop-filter:blur(8px);margin:14px -16px;padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto}
+nav a{flex:none;color:var(--tx);text-decoration:none;font-size:13px;font-weight:600;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+nav a:hover{border-color:var(--gold);color:var(--gold2)}
+section{margin-top:34px;scroll-margin-top:70px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.stat{border-radius:16px;padding:16px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.stat .n{font:800 13px Inter,sans-serif;color:#000;background:var(--gold);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;margin-bottom:8px}
+.stat b.big{display:block;font:800 34px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.mf{display:flex;gap:8px;margin-top:10px}
+.mf div{flex:1;border-radius:10px;padding:8px 10px;background:#0b0f14;border:1px solid var(--line)}
+.mf small{display:block;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.mf strong{font:800 22px "Barlow Condensed","Arial Narrow",sans-serif}
+.m strong{color:var(--blue)} .f strong{color:var(--rose)}
+.alert{border-left:4px solid var(--bad);background:#1a0d0f;border-radius:10px;padding:12px 14px;margin-top:12px}
+.tip{border-left:4px solid var(--gold);background:#17130a;border-radius:10px;padding:12px 14px;margin-top:12px}
+.okb{border-left:4px solid var(--ok);background:#0b1710;border-radius:10px;padding:12px 14px;margin-top:12px}
+ul.cl{padding-left:20px;margin:8px 0}
+ul.cl li{margin:4px 0}
+.test{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:20px;align-items:start}
+@media(max-width:760px){.test{grid-template-columns:1fr} header h1{font-size:30px}}
+.fig{background:#0b0f14;border:1px solid var(--line);border-radius:14px;padding:8px}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{text-align:center;font-size:12px;color:var(--mu);padding:4px}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mu);margin:0 6px 6px 0}
+.tag.g{border-color:var(--gold);color:var(--gold2)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 38px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:5px;width:26px;height:26px;border-radius:50%;background:#20180a;border:1px solid var(--gold);color:var(--gold2);font-weight:800;font-size:13px;display:grid;place-items:center}
+/* figurinhas */
+.pA{animation:pA 1.6s infinite}.pB{animation:pB 1.6s infinite}
+@keyframes pA{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+@keyframes pB{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.runner{animation:run 2.4s ease-in-out infinite}
+@keyframes run{0%,100%{transform:translateX(0)}50%{transform:translateX(196px)}}
+@media (prefers-reduced-motion:reduce){.pA,.pB,.runner{animation:none}.pB{opacity:0}}
+/* ferramentas */
+label{font-size:13px;color:var(--mu);display:block;margin-bottom:4px}
+input,select{width:100%;background:#0b0f14;border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 12px;font:600 16px Inter,sans-serif}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+button{font:700 15px Inter,sans-serif;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:var(--gold);color:#140f02}
+button.sec{background:#1c2430;color:var(--tx);border:1px solid var(--line)}
+button:active{transform:translateY(1px)}
+.seg{display:flex;background:#0b0f14;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;max-width:340px}
+.seg button{flex:1;background:transparent;color:var(--mu);padding:9px}
+.seg button.on{background:var(--gold);color:#140f02}
+.res{margin-top:14px;display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:#0b0f14;border:1px solid var(--line)}
+.row .s{font-weight:800}
+.row.ok{border-color:#14532d}.row.ok .s{color:var(--ok)}
+.row.no{border-color:#7f1d1d}.row.no .s{color:var(--bad)}
+.verdict{font:800 28px "Barlow Condensed","Arial Narrow",sans-serif;text-align:center;padding:12px;border-radius:12px;margin-top:6px}
+.clock{font:800 64px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0}
+.tapbtn{width:100%;height:120px;font:800 40px "Barlow Condensed","Arial Narrow",sans-serif;border-radius:18px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{flex:1}
+.bar{height:10px;border-radius:99px;background:#0b0f14;border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold2);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.wk{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0b0f14;cursor:pointer}
+.wk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--gold)}
+.wk.done{border-color:#14532d;opacity:.75}
+/* quiz */
+.q{margin-top:12px}
+.op{display:flex;gap:10px;width:100%;text-align:left;background:#0b0f14;color:var(--tx);border:1px solid var(--line);margin-top:8px;font-weight:500;padding:11px 12px}
+.op b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1c2430;font-size:13px}
+.op.c{border-color:var(--ok);background:#0b1710}.op.c b{background:var(--ok);color:#000}
+.op.w{border-color:var(--bad);background:#1a0d0f}.op.w b{background:var(--bad)}
+.fb{margin-top:10px;display:none}
+footer{margin-top:40px;text-align:center;color:var(--mu);font-size:13px}
+</style>
+</head>
+<body><a href="../" style="display:block;background:#07090c;border-bottom:3px solid #ffd028;color:#ffd028;font:700 16px/1 Inter,system-ui,sans-serif;padding:16px;text-decoration:none">← Voltar à Plataforma da Mentoria</a>
+<div class="wrap">
+<header class="card">
+ <svg width="64" height="72" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 59 13v20c0 18-12 30-27 36C17 63 5 51 5 33V13z" fill="#120e04" stroke="#e0b341" stroke-width="3"/><path d="m32 20 4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L32 43.6l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z" fill="#e0b341"/></svg>
+ <div>
+  <div class="kick">Caderno Digital 2027 · Polícia Civil do Tocantins</div>
+  <h1>Guia do TAF <span>· Oficial Investigador</span></h1>
+  <div class="mu">Mentoria Delgado Júnior · conforme o Edital nº 1 – PCTO, de 17/12/2026 (item 11) · banca Cebraspe</div>
+ </div>
+</header>
+
+<nav>
+ <a href="#resumo">Resumo</a><a href="#regras">Regras gerais</a><a href="#flexao">Flexão</a><a href="#abdominal">Abdominal</a><a href="#shuttle">Shuttle run</a><a href="#corrida">Corrida 12 min</a><a href="#simulador">Estou apto?</a><a href="#treino">Treinar agora</a><a href="#plano">Plano 8 semanas</a><a href="#quiz">Quiz</a>
+</nav>
+
+<section id="resumo">
+ <div class="kick">Visão geral</div>
+ <h2>Os 4 testes e os índices mínimos</h2>
+ <p class="mu">O TAF é <b>eliminatório</b>: o resultado é apenas <b>apto</b> ou <b>inapto</b>. Para ser apto, é preciso atingir o mínimo em <b>todos</b> os testes, aplicados nesta ordem, com intervalo mínimo de 5 minutos entre eles.</p>
+ <div class="grid g4">
+  <div class="stat"><div class="n">1</div><h3>Flexão de braços</h3><span class="mu">no solo · 1 minuto</span>
+   <div class="mf"><div class="m"><small>Homens · 4 apoios</small><strong>25 rep.</strong></div><div class="f"><small>Mulheres · 6 apoios</small><strong>20 rep.</strong></div></div></div>
+  <div class="stat"><div class="n">2</div><h3>Flexão abdominal</h3><span class="mu">remador · 1 minuto, sem pausa</span>
+   <div class="mf"><div class="m"><small>Homens</small><strong>35 rep.</strong></div><div class="f"><small>Mulheres</small><strong>28 rep.</strong></div></div></div>
+  <div class="stat"><div class="n">3</div><h3>Shuttle run</h3><span class="mu">corrida de ir e vir · 9,14 m · 2 blocos</span>
+   <div class="mf"><div class="m"><small>Homens</small><strong>até 12 s</strong></div><div class="f"><small>Mulheres</small><strong>até 14 s</strong></div></div></div>
+  <div class="stat"><div class="n">4</div><h3>Corrida de 12 min</h3><span class="mu">pode correr, caminhar e parar</span>
+   <div class="mf"><div class="m"><small>Homens</small><strong>2.200 m</strong></div><div class="f"><small>Mulheres</small><strong>1.800 m</strong></div></div></div>
+ </div>
+ <div class="tip"><b>🧠 Tentativas:</b> flexão de braços, abdominal e shuttle run admitem uma <b>2ª tentativa</b>, no mínimo 5 minutos após a primeira, se você não atingir o mínimo. A corrida de 12 minutos tem <b>tentativa única</b>.</div>
+</section>
+
+<section id="regras">
+ <div class="kick">Antes do dia da prova</div>
+ <h2>Regras gerais que eliminam muita gente</h2>
+ <div class="grid g2">
+  <div class="card">
+   <h3>📄 Atestado médico</h3>
+   <ul class="cl">
+    <li>Modelo do <b>Anexo IV</b> do edital, original ou cópia autenticada em cartório.</li>
+    <li>Emitido no <b>máximo 15 dias</b> antes dos testes.</li>
+    <li>Deve dizer, expressamente, que você está <b>apto</b> a realizar o TAF deste concurso, com data, assinatura, carimbo e CRM.</li>
+    <li><b>Não pode ter nenhuma restrição.</b> Atestado digital deve ser entregue impresso.</li>
+    <li>É entregue na identificação e fica retido. Sem ele, você não faz o teste e está eliminado.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>👟 No dia</h3>
+   <ul class="cl">
+    <li>Roupa de atividade física (camiseta, calção ou bermuda, tênis e meias) e documento de identidade original.</li>
+    <li>Se o local for <b>área militar</b>: chegar de <b>calça comprida</b>; há vestiário para trocar. Proibidos regata, boné, chinelo e camisetas com estampas, escudos ou de time.</li>
+    <li>Os quatro testes são <b>obrigatórios e sequenciais</b>; recusar um deles elimina.</li>
+    <li>Recusar-se a ser <b>filmado</b> elimina.</li>
+    <li>Logo após os testes há <b>coleta de urina para exame toxicológico</b>; resultado positivo elimina.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="alert"><b>🚨 Atenção:</b> cãibras, contusões, indisposições e outras alterações temporárias <b>não dão direito a tratamento diferenciado</b>, mesmo que ocorram durante o teste. Candidatas gestantes ou com gravidez concluída ou interrompida há menos de 120 dias têm direito à <b>remarcação</b>, mediante atestado específico, conforme o item 11.11.5 do edital.</div>
+</section>
+
+<section id="flexao">
+ <div class="kick">Teste 1 · item 11.10.1</div>
+ <h2>Flexão de braços no solo</h2>
+ <div class="test">
+  <div class="grid">
+   <div class="fig">
+    <svg viewBox="0 0 230 120" role="img" aria-label="Figura: flexão de braços com quatro apoios, subindo e descendo">
+     <line x1="5" y1="106" x2="225" y2="106" stroke="#3a4656" stroke-width="3"/>
+     <g class="pA" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" fill="none">
+      <line x1="62" y1="58" x2="196" y2="100"/><line x1="62" y1="58" x2="62" y2="104"/><circle cx="46" cy="52" r="10" fill="#38bdf8" stroke="none"/>
+     </g>
+     <g class="pB" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" fill="none">
+      <line x1="62" y1="84" x2="196" y2="100"/><polyline points="62,84 84,93 62,104"/><circle cx="46" cy="80" r="10" fill="#38bdf8" stroke="none"/>
+     </g>
+     <text x="115" y="20" fill="#93a1b3" font-size="11" text-anchor="middle" font-family="Inter,Arial,sans-serif">cotovelos a ~90° e extensão total</text>
+    </svg>
+    <div class="cap">Homens · 4 apoios (mãos e pontas dos pés) · mínimo 25</div>
+   </div>
+   <div class="fig">
+    <svg viewBox="0 0 230 120" role="img" aria-label="Figura: flexão de braços com seis apoios, com joelhos no solo">
+     <line x1="5" y1="106" x2="225" y2="106" stroke="#3a4656" stroke-width="3"/>
+     <g class="pA" stroke="#f472b6" stroke-width="7" stroke-linecap="round" fill="none">
+      <line x1="62" y1="58" x2="150" y2="102"/><line x1="150" y1="102" x2="196" y2="102"/><line x1="62" y1="58" x2="62" y2="104"/><circle cx="46" cy="52" r="10" fill="#f472b6" stroke="none"/>
+     </g>
+     <g class="pB" stroke="#f472b6" stroke-width="7" stroke-linecap="round" fill="none">
+      <line x1="62" y1="86" x2="150" y2="102"/><line x1="150" y1="102" x2="196" y2="102"/><polyline points="62,86 84,95 62,104"/><circle cx="46" cy="82" r="10" fill="#f472b6" stroke="none"/>
+     </g>
+     <text x="115" y="20" fill="#93a1b3" font-size="11" text-anchor="middle" font-family="Inter,Arial,sans-serif">joelhos e pontas dos pés no solo</text>
+    </svg>
+    <div class="cap">Mulheres · 6 apoios (mãos, joelhos e pontas dos pés) · mínimo 20</div>
+   </div>
+  </div>
+  <div>
+   <span class="tag g">1 minuto</span><span class="tag">2 tentativas</span><span class="tag">conta o auxiliar de banca</span>
+   <ol class="steps">
+    <li>Ao comando <b>"em posição"</b>: decúbito ventral, mãos no solo na largura dos ombros, braços totalmente estendidos, corpo reto, sem flexionar o quadril.</li>
+    <li>Ao comando <b>"iniciar"</b>: flexione os braços até os cotovelos ficarem em ângulo aproximado de 90°, alinhados com os ombros.</li>
+    <li>Volte à posição inicial com <b>extensão completa dos cotovelos</b>. Só então a repetição conta.</li>
+    <li>Pode descansar na posição inicial, <b>sem tirar as mãos do solo</b>.</li>
+   </ol>
+   <div class="alert"><b>Interrompe o teste</b> (vale o que foi feito até ali): tocar o solo com outra parte do corpo; flexionar o quadril; afastar ou aproximar as mãos; receber ajuda física; para as mulheres, também perder o contato dos joelhos com o solo.</div>
+   <div class="tip"><b>🎯 Foco na prova:</b> repetição sem extensão total do cotovelo não conta, e o auxiliar repete o último número válido (ou diz "zero"). Se o minuto acabar no meio do movimento, essa repetição não vale.</div>
+  </div>
+ </div>
+</section>
+
+<section id="abdominal">
+ <div class="kick">Teste 2 · item 11.10.2</div>
+ <h2>Flexão abdominal (remador)</h2>
+ <div class="test">
+  <div class="fig">
+   <svg viewBox="0 0 230 130" role="img" aria-label="Figura: abdominal remador, da posição deitada à sentada">
+    <rect x="10" y="104" width="210" height="8" rx="3" fill="#1f2a36"/>
+    <g class="pA" stroke="#e0b341" stroke-width="7" stroke-linecap="round" fill="none">
+     <line x1="60" y1="98" x2="120" y2="98"/><line x1="120" y1="98" x2="200" y2="98"/><line x1="60" y1="98" x2="14" y2="98"/><circle cx="48" cy="96" r="10" fill="#e0b341" stroke="none"/>
+    </g>
+    <g class="pB" stroke="#e0b341" stroke-width="7" stroke-linecap="round" fill="none">
+     <line x1="120" y1="98" x2="104" y2="48"/><polyline points="120,98 158,58 176,100"/><line x1="104" y1="52" x2="168" y2="58"/><circle cx="100" cy="34" r="10" fill="#e0b341" stroke="none"/>
+    </g>
+    <text x="115" y="16" fill="#93a1b3" font-size="11" text-anchor="middle" font-family="Inter,Arial,sans-serif">cotovelos passam os joelhos por fora</text>
+   </svg>
+   <div class="cap">Homens: 35 · Mulheres: 28 · sem pausa</div>
+  </div>
+  <div>
+   <span class="tag g">1 minuto</span><span class="tag">sinal sonoro</span><span class="tag">2 tentativas</span>
+   <ol class="steps">
+    <li><b>Posição inicial</b>: deitado de costas (decúbito dorsal), corpo estendido, braços estendidos atrás da cabeça; dorso das mãos, costas, nádegas e calcanhares no solo; joelhos estendidos.</li>
+    <li>Ao sinal, num movimento simultâneo: flexione os joelhos (pés tocam o solo), sente-se e leve os <b>cotovelos até ou além dos joelhos, por fora do corpo</b>, com os braços estendidos.</li>
+    <li>Sem parar, volte à posição inicial. A repetição só conta ao <b>retornar à posição inicial</b>.</li>
+   </ol>
+   <div class="alert"><b>Não conta a repetição</b> se você: não estender totalmente os braços ao voltar; passar os braços por cima dos joelhos ou entre as pernas; não flexionar os joelhos na subida; não encostar os calcanhares no solo ao voltar; puxar-se pelas pernas ou pela roupa; apoiar as mãos no solo; não estender os joelhos ao voltar.</div>
+   <div class="alert"><b>🚨 Pegadinha:</b> aqui <b>não pode descansar</b>. Qualquer pausa entre as repetições encerra a tentativa e conta só o que foi feito até ali.</div>
+  </div>
+ </div>
+</section>
+
+<section id="shuttle">
+ <div class="kick">Teste 3 · item 11.10.3</div>
+ <h2>Corrida de ir e vir (shuttle run)</h2>
+ <div class="test">
+  <div class="fig">
+   <svg viewBox="0 0 260 130" role="img" aria-label="Figura: esquema do shuttle run com duas linhas a 9,14 metros e dois blocos">
+    <rect x="0" y="40" width="260" height="60" fill="#0e141b"/>
+    <rect x="28" y="36" width="4" height="68" fill="#e9edf2"/><rect x="228" y="36" width="4" height="68" fill="#e9edf2"/>
+    <rect x="240" y="52" width="8" height="12" fill="#b7793a"/><rect x="240" y="76" width="8" height="12" fill="#b7793a"/>
+    <line x1="32" y1="116" x2="228" y2="116" stroke="#e0b341" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar2)"/>
+    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 8,4 0,8z" fill="#e0b341"/></marker><marker id="ar2" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto"><path d="M8,0 0,4 8,8z" fill="#e0b341"/></marker></defs>
+    <text x="130" y="128" fill="#f6d77a" font-size="12" text-anchor="middle" font-family="Inter,Arial,sans-serif">9,14 m</text>
+    <text x="30" y="26" fill="#93a1b3" font-size="10" text-anchor="middle" font-family="Inter,Arial,sans-serif">partida</text>
+    <text x="244" y="26" fill="#93a1b3" font-size="10" text-anchor="middle" font-family="Inter,Arial,sans-serif">blocos</text>
+    <g class="runner"><circle cx="18" cy="70" r="9" fill="#38bdf8"/></g>
+   </svg>
+   <div class="cap">Homens: até 12 s · Mulheres: até 14 s</div>
+  </div>
+  <div>
+   <span class="tag g">2 idas e 2 voltas</span><span class="tag">apito + cronômetro</span><span class="tag">2 tentativas</span>
+   <ol class="steps">
+    <li>Posição inicial: um pé à frente do outro, o da frente o mais perto possível da linha de partida, <b>sem tocá-la</b>.</li>
+    <li>Ao apito, corra até a outra linha, ultrapasse-a com pelo menos um pé, <b>pegue um bloco</b> e volte.</li>
+    <li>Depois de pisar além da linha de partida, <b>coloque</b> o bloco no solo e, sem parar, busque o segundo.</li>
+    <li>O tempo para quando o 2º bloco e pelo menos um pé tocam o solo após a linha de partida.</li>
+   </ol>
+   <div class="alert"><b>Anula a tentativa:</b> jogar o bloco em vez de colocá-lo; pisar nas linhas; sair antes do apito; dar ou receber ajuda; usar acessório que facilite a corrida. <b>Duas tentativas anuladas eliminam.</b></div>
+   <div class="tip"><b>🧠 Macete:</b> treine abaixar o centro de gravidade (dobrar os joelhos) na hora de pegar e colocar o bloco. O edital exige que você movimente a altura do seu centro de gravidade, e é aí que se ganha ou se perde tempo.</div>
+  </div>
+ </div>
+</section>
+
+<section id="corrida">
+ <div class="kick">Teste 4 · item 11.10.4</div>
+ <h2>Corrida de 12 minutos</h2>
+ <div class="test">
+  <div class="fig">
+   <svg viewBox="0 0 260 150" role="img" aria-label="Figura: pista de corrida com atleta percorrendo">
+    <rect x="20" y="20" width="220" height="110" rx="55" fill="none" stroke="#b7793a" stroke-width="18"/>
+    <rect x="20" y="20" width="220" height="110" rx="55" fill="none" stroke="#e9edf2" stroke-width="1" stroke-dasharray="4 6"/>
+    <path id="trk" d="M75,20 H185 A55,55 0 0 1 185,130 H75 A55,55 0 0 1 75,20 Z" fill="none"/>
+    <circle r="8" fill="#e0b341"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#trk"/></animateMotion></circle>
+    <text x="130" y="72" fill="#f6d77a" font-size="18" font-weight="800" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif">12:00</text>
+    <text x="130" y="92" fill="#93a1b3" font-size="10" text-anchor="middle" font-family="Inter,Arial,sans-serif">marcações de 10 em 10 m</text>
+   </svg>
+   <div class="cap">Homens: 2.200 m · Mulheres: 1.800 m</div>
+  </div>
+  <div>
+   <span class="tag g">tentativa única</span><span class="tag">pode caminhar e parar</span><span class="tag">relógio próprio permitido</span>
+   <ol class="steps">
+    <li>Início e fim por sinal sonoro. A banca <b>não informa o tempo restante</b>, mas você pode usar relógio.</li>
+    <li>Ao passar pelo ponto de início, diga em voz alta os <b>4 últimos números da sua inscrição</b>; o auxiliar informa quantas voltas você completou.</li>
+    <li>No sinal final, <b>pare onde está</b> (pode se mexer só para os lados) e aguarde o fiscal medir.</li>
+    <li>Se parar entre duas marcações, vale a <b>marcação imediatamente à frente</b>.</li>
+   </ol>
+   <div class="alert"><b>Elimina:</b> andar para a frente ou para trás depois do sinal; não esperar o fiscal; sair da pista antes de ser liberado; dar ou receber ajuda física.</div>
+   <div class="okb"><b>✅ Ritmo-alvo:</b> homens, 2.200 m em 12 min = <b>~183 m/min</b> (5:27 por km; em pista de 400 m, 5,5 voltas, cerca de 2:11 por volta). Mulheres, 1.800 m = <b>150 m/min</b> (6:40 por km; 4,5 voltas, 2:40 por volta). Treine para passar com folga.</div>
+  </div>
+ </div>
+</section>
+
+<section id="simulador">
+ <div class="kick">Ferramenta interativa</div>
+ <h2>Estou apto? Simulador do TAF</h2>
+ <div class="card">
+  <div class="seg" id="sexo"><button class="on" data-s="m">Masculino</button><button data-s="f">Feminino</button></div>
+  <div class="grid g4" style="margin-top:14px">
+   <div><label for="iFlex">Flexões de braço em 1 min</label><input id="iFlex" type="number" min="0" inputmode="numeric" placeholder="ex.: 27"></div>
+   <div><label for="iAbd">Abdominais em 1 min</label><input id="iAbd" type="number" min="0" inputmode="numeric" placeholder="ex.: 36"></div>
+   <div><label for="iShu">Shuttle run (segundos)</label><input id="iShu" type="number" min="0" step="0.01" inputmode="decimal" placeholder="ex.: 11.4"></div>
+   <div><label for="iRun">Distância em 12 min (metros)</label><input id="iRun" type="number" min="0" inputmode="numeric" placeholder="ex.: 2300"></div>
+  </div>
+  <div class="res" id="res"></div>
+ </div>
+</section>
+
+<section id="treino">
+ <div class="kick">Treinar com o relógio da prova</div>
+ <h2>Faça o exercício agora</h2>
+ <div class="grid g2">
+  <div class="card">
+   <h3>⏱️ 1 minuto: flexão ou abdominal</h3>
+   <p class="mu" style="margin:0">Toque no botão grande a cada repetição <b>válida</b>. O resultado fica salvo no seu histórico.</p>
+   <div class="seg" id="exSel" style="margin-top:10px"><button class="on" data-e="flex">Flexão</button><button data-e="abd">Abdominal</button></div>
+   <div class="clock" id="c1">1:00</div>
+   <button class="tapbtn" id="tap" disabled>0</button>
+   <div class="btns" style="margin-top:8px"><button id="go1">Iniciar (contagem 3 s)</button><button class="sec" id="rs1">Zerar</button></div>
+   <div id="r1" class="mu" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+   <h3>⚡ Cronômetro do shuttle run</h3>
+   <p class="mu" style="margin:0">Peça a alguém para disparar no "já" e parar quando o 2º bloco tocar o solo.</p>
+   <div class="clock" id="c2">0,00 s</div>
+   <div class="btns"><button id="go2">Iniciar</button><button class="sec" id="rs2">Zerar</button></div>
+   <div id="r2" class="mu" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+   <h3>🏃 Corrida de 12 minutos</h3>
+   <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+    <div><label for="pista">Tamanho da volta (m)</label><input id="pista" type="number" value="400" min="50"></div>
+    <div><label for="meta">Meta (m)</label><input id="meta" type="number" value="2200" min="100"></div>
+   </div>
+   <div class="clock" id="c3">12:00</div>
+   <div class="bar"><i id="b3"></i></div>
+   <div class="row" style="margin-top:10px"><span>Voltas: <b id="v3">0</b> · Distância: <b id="d3">0 m</b></span><span id="p3" class="mu">—</span></div>
+   <div class="btns" style="margin-top:10px"><button id="go3">Iniciar</button><button class="sec" id="lap3">+1 volta</button><button class="sec" id="rs3">Zerar</button></div>
+   <div id="r3" class="mu" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+   <h3>📈 Meu histórico</h3>
+   <p class="mu" style="margin:0 0 8px">Seus últimos treinos registrados nesta página (salvos neste aparelho).</p>
+   <table><thead><tr><th>Data</th><th>Teste</th><th>Resultado</th></tr></thead><tbody id="hist"><tr><td colspan="3" class="mu">Nenhum treino ainda.</td></tr></tbody></table>
+   <button class="sec" id="clrH" style="margin-top:10px">Limpar histórico</button>
+  </div>
+ </div>
+</section>
+
+<section id="plano">
+ <div class="kick">Preparação · 8 semanas</div>
+ <h2>Plano de treino sugerido</h2>
+ <p class="mu">Orientação geral de preparação, 3 a 4 sessões por semana, com um dia de descanso entre treinos de força. Antes de começar, faça avaliação médica e, se possível, acompanhamento de um profissional de educação física. "Máx." é o seu máximo de repetições no teste de 1 minuto.</p>
+ <div class="card" style="overflow-x:auto">
+  <table>
+   <thead><tr><th>Semanas</th><th>Flexão de braços</th><th>Abdominal remador</th><th>Shuttle run</th><th>Corrida</th></tr></thead>
+   <tbody>
+    <tr><td><b>1–2</b><br><span class="mu">base</span></td><td>4 séries de 50% do máx., 90 s de descanso. Corrija a técnica.</td><td>4 séries de 50% do máx., ritmo controlado.</td><td>Aprenda o gesto: 6 execuções leves, focando em abaixar e colocar o bloco.</td><td>3× por semana, 20–25 min alternando 2 min corrida e 1 min caminhada.</td></tr>
+    <tr><td><b>3–4</b><br><span class="mu">volume</span></td><td>5 séries de 60% do máx., 75 s de descanso.</td><td>5 séries de 60% do máx., sem parar entre repetições.</td><td>6–8 tiros completos, 90 s de descanso.</td><td>25–30 min contínuos em ritmo confortável + 1 dia de 6×400 m no ritmo-alvo.</td></tr>
+    <tr><td><b>5–6</b><br><span class="mu">intensidade</span></td><td>Pirâmide 5-10-15-10-5 e 1 teste de 1 min por semana.</td><td>3 blocos de 40 s em ritmo de prova, 60 s de descanso.</td><td>8 tiros cronometrados, 2 min de descanso.</td><td>1 simulação de 12 min por semana + intervalado 8×400 m.</td></tr>
+    <tr><td><b>7</b><br><span class="mu">simulado</span></td><td colspan="4">Simule o TAF completo na ordem do edital (flexão → abdominal → shuttle → 12 min), com 5 min de intervalo, usando as ferramentas desta página.</td></tr>
+    <tr><td><b>8</b><br><span class="mu">polimento</span></td><td colspan="4">Reduza o volume pela metade, mantenha um pouco de intensidade, durma bem e não faça treino pesado nos 2 dias anteriores à prova.</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="grid g4" id="weeks" style="margin-top:14px"></div>
+</section>
+
+<section id="quiz">
+ <div class="kick">Fixação · questões inéditas</div>
+ <h2>Quiz: regras do TAF no edital</h2>
+ <div class="card"><div id="qz"></div><div id="qres" class="verdict" style="display:none"></div></div>
+</section>
+
+<footer>
+ Caderno Digital 2027 · Polícia Civil do Tocantins · Mentoria Delgado Júnior · @prof.delgadojunior_oficial<br>
+ Conteúdo baseado no item 11 do Edital nº 1 – PCTO, de 17/12/2026. Confira sempre o edital de convocação para o TAF. Material de estudo sem caráter oficial e sem vínculo com a Polícia Civil do Tocantins ou com o Cebraspe.
+</footer>
+</div>
+
+<script>
+{
+const KEY='mentoria-taf-pcto';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+st.hist=st.hist||[];st.weeks=st.weeks||{};
+const $=id=>document.getElementById(id);
+const MIN={m:{flex:25,abd:35,shu:12,run:2200},f:{flex:20,abd:28,shu:14,run:1800}};
+let sexo=st.sexo||'m';
+function beep(f=880,d=.25){try{const a=new (window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.value=.2;o.start();o.stop(a.currentTime+d)}catch(e){}}
+function addH(t,r){st.hist.unshift({d:new Date().toLocaleDateString('pt-BR'),t,r});st.hist=st.hist.slice(0,15);save();drawH()}
+function drawH(){const tb=$('hist');if(!st.hist.length){tb.innerHTML='<tr><td colspan="3" class="mu">Nenhum treino ainda.</td></tr>';return}tb.innerHTML=st.hist.map(h=>`<tr><td>${h.d}</td><td>${h.t}</td><td>${h.r}</td></tr>`).join('')}
+$('clrH').onclick=()=>{st.hist=[];save();drawH()};
+
+/* sexo */
+document.querySelectorAll('#sexo button').forEach(b=>{b.classList.toggle('on',b.dataset.s===sexo);b.onclick=()=>{sexo=b.dataset.s;st.sexo=sexo;save();document.querySelectorAll('#sexo button').forEach(x=>x.classList.toggle('on',x===b));$('meta').value=MIN[sexo].run;sim()}});
+$('meta').value=MIN[sexo].run;
+['iFlex','iAbd','iShu','iRun'].forEach(i=>{if(st[i]!=null)$(i).value=st[i];$(i).oninput=()=>{st[i]=$(i).value;save();sim()}});
+function sim(){
+ const m=MIN[sexo],v={flex:$('iFlex').value,abd:$('iAbd').value,shu:$('iShu').value,run:$('iRun').value};
+ const L=[['flex','Flexão de braços',`mínimo ${m.flex} rep.`,x=>x>=m.flex,x=>`${x} rep.`,x=>x>=m.flex?`+${x-m.flex} de folga`:`faltam ${m.flex-x}`],
+ ['abd','Flexão abdominal',`mínimo ${m.abd} rep.`,x=>x>=m.abd,x=>`${x} rep.`,x=>x>=m.abd?`+${x-m.abd} de folga`:`faltam ${m.abd-x}`],
+ ['shu','Shuttle run',`máximo ${m.shu} s`,x=>x>0&&x<=m.shu,x=>`${(+x).toFixed(2).replace('.',',')} s`,x=>x<=m.shu?`${(m.shu-x).toFixed(2).replace('.',',')} s de folga`:`${(x-m.shu).toFixed(2).replace('.',',')} s acima`],
+ ['run','Corrida 12 min',`mínimo ${m.run.toLocaleString('pt-BR')} m`,x=>x>=m.run,x=>`${(+x).toLocaleString('pt-BR')} m`,x=>x>=m.run?`+${(x-m.run).toLocaleString('pt-BR')} m de folga`:`faltam ${(m.run-x).toLocaleString('pt-BR')} m`]];
+ let filled=0,ok=0;
+ let h=L.map(([k,n,req,test,fmt,gap])=>{const raw=v[k];if(raw===''||raw==null)return `<div class="row"><span>${n} <span class="mu">· ${req}</span></span><span class="mu">preencha</span></div>`;const x=+raw;filled++;const p=test(x);if(p)ok++;return `<div class="row ${p?'ok':'no'}"><span>${n} <span class="mu">· ${req}</span></span><span class="s">${fmt(x)} · ${p?'APTO':'INAPTO'} <span class="mu" style="font-weight:500">(${gap(x)})</span></span></div>`}).join('');
+ if(filled===4){h+=ok===4?`<div class="verdict" style="background:#0b1710;color:var(--ok)">✅ APTO NO TAF · Continue treinando para manter a folga!</div>`:`<div class="verdict" style="background:#1a0d0f;color:var(--bad)">⚠️ INAPTO · ${4-ok} teste(s) abaixo do mínimo. Foque neles no plano de treino.</div>`}
+ $('res').innerHTML=h;
+}
+sim();
+
+/* 1 minuto */
+let ex='flex',reps=0,t1=null;
+document.querySelectorAll('#exSel button').forEach(b=>b.onclick=()=>{if(t1)return;ex=b.dataset.e;document.querySelectorAll('#exSel button').forEach(x=>x.classList.toggle('on',x===b))});
+$('tap').onclick=()=>{reps++;$('tap').textContent=reps};
+function rs1(){clearInterval(t1);t1=null;reps=0;$('tap').textContent='0';$('tap').disabled=true;$('c1').textContent='1:00';$('r1').textContent=''}
+$('rs1').onclick=rs1;
+$('go1').onclick=()=>{if(t1)return;rs1();let c=3;$('c1').textContent=c;beep(600,.15);t1=setInterval(()=>{c--;if(c>0){$('c1').textContent=c;beep(600,.15)}else{clearInterval(t1);beep(1000,.4);$('tap').disabled=false;const end=Date.now()+60000;t1=setInterval(()=>{const r=Math.max(0,end-Date.now());const s=Math.ceil(r/1000);$('c1').textContent=`0:${String(s).padStart(2,'0')}`.replace('0:60','1:00');if(r<=0){clearInterval(t1);t1=null;$('tap').disabled=true;beep(1000,.6);const min=MIN[sexo][ex];const nm=ex==='flex'?'Flexão de braços':'Abdominal';$('r1').innerHTML=reps>=min?`<b style="color:var(--ok)">${reps} repetições: acima do mínimo (${min}). Muito bem!</b>`:`<b style="color:var(--bad)">${reps} repetições: faltaram ${min-reps} para o mínimo (${min}).</b>`;addH(nm,`${reps} rep.`)}},200)}},1000)};
+
+/* shuttle */
+let t2=null,s2=0;
+$('go2').onclick=()=>{if(t2){clearInterval(t2);t2=null;const v=(Date.now()-s2)/1000;$('go2').textContent='Iniciar';const m=MIN[sexo].shu;$('r2').innerHTML=v<=m?`<b style="color:var(--ok)">${v.toFixed(2).replace('.',',')} s: dentro do limite de ${m} s.</b>`:`<b style="color:var(--bad)">${v.toFixed(2).replace('.',',')} s: acima do limite de ${m} s.</b>`;addH('Shuttle run',v.toFixed(2).replace('.',',')+' s');return}
+ s2=Date.now();beep(1200,.2);$('go2').textContent='Parar';$('r2').textContent='';t2=setInterval(()=>{$('c2').textContent=((Date.now()-s2)/1000).toFixed(2).replace('.',',')+' s'},30)};
+$('rs2').onclick=()=>{clearInterval(t2);t2=null;$('go2').textContent='Iniciar';$('c2').textContent='0,00 s';$('r2').textContent=''};
+
+/* 12 min */
+let t3=null,laps=0,s3=0;
+function d3(){const pista=+$('pista').value||400,meta=+$('meta').value||MIN[sexo].run,dist=laps*pista;$('v3').textContent=laps;$('d3').textContent=dist.toLocaleString('pt-BR')+' m';$('b3').style.width=Math.min(100,dist/meta*100)+'%';
+ if(t3&&laps>0){const el=(Date.now()-s3)/1000;const proj=Math.round(dist/el*720);$('p3').textContent='projeção: '+proj.toLocaleString('pt-BR')+' m';$('p3').style.color=proj>=meta?'var(--ok)':'var(--bad)'}}
+$('lap3').onclick=()=>{if(!t3)return;laps++;d3()};
+$('go3').onclick=()=>{if(t3)return;laps=0;s3=Date.now();beep(1000,.4);d3();t3=setInterval(()=>{const r=Math.max(0,720000-(Date.now()-s3));const s=Math.ceil(r/1000);$('c3').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(r<=0){clearInterval(t3);t3=null;beep(1000,.8);const pista=+$('pista').value||400,meta=+$('meta').value,dist=laps*pista;$('r3').innerHTML=`Voltas completas: <b>${dist.toLocaleString('pt-BR')} m</b>. Some o trecho da última volta incompleta para ter a distância exata (meta: ${meta.toLocaleString('pt-BR')} m).`;addH('Corrida 12 min',`${laps} voltas (${dist.toLocaleString('pt-BR')} m+)`)}},250)};
+$('rs3').onclick=()=>{clearInterval(t3);t3=null;laps=0;$('c3').textContent='12:00';$('p3').textContent='—';$('p3').style.color='';$('r3').textContent='';d3()};
+$('pista').oninput=d3;$('meta').oninput=d3;d3();
+
+/* semanas */
+const W=['Semana 1 · base','Semana 2 · base','Semana 3 · volume','Semana 4 · volume','Semana 5 · intensidade','Semana 6 · intensidade','Semana 7 · simulado completo','Semana 8 · polimento'];
+$('weeks').innerHTML=W.map((w,i)=>`<label class="wk ${st.weeks[i]?'done':''}"><input type="checkbox" data-w="${i}" ${st.weeks[i]?'checked':''}><span><b>${w}</b><br><span class="mu">Marque quando concluir</span></span></label>`).join('');
+$('weeks').querySelectorAll('input').forEach(c=>c.onchange=()=>{st.weeks[c.dataset.w]=c.checked;save();c.closest('.wk').classList.toggle('done',c.checked)});
+drawH();
+
+/* quiz */
+const Q=[
+ ['Qual é a ordem de aplicação dos testes no TAF?',['corrida de 12 min, shuttle run, abdominal e flexão','flexão de braços, flexão abdominal, shuttle run e corrida de 12 min','abdominal, flexão, corrida e shuttle run','shuttle run, corrida, flexão e abdominal','a ordem é livre, à escolha do candidato'],1,'O item 11.4 fixa a sequência e o 11.7.1 manda obedecê-la, com intervalo mínimo de 5 minutos.'],
+ ['O atestado médico para o TAF deve ter sido emitido, no máximo,',['30 dias antes dos testes','15 dias antes dos testes','60 dias antes','no dia do teste','7 dias antes'],1,'Item 11.5: emitido, no máximo, 15 dias antes, conforme o modelo do Anexo IV.'],
+ ['O mínimo de flexões de braço exigido para as candidatas é de',['15 repetições, com 4 apoios','20 repetições, com 6 apoios','25 repetições, com 6 apoios','28 repetições, com 4 apoios','20 repetições, com 4 apoios'],1,'Item 11.10.1.2.7: 20 repetições, flexão com 6 apoios (mãos, joelhos e pontas dos pés).'],
+ ['No teste de flexão abdominal, o candidato que fizer uma pausa entre as repetições',['pode continuar após 5 segundos','tem a tentativa encerrada, valendo as repetições feitas até ali','é eliminado imediatamente, sem segunda tentativa','recebe nova contagem do zero','ganha um minuto extra'],1,'Item 11.10.2.7: a pausa é considerada término do exercício.'],
+ ['Na corrida de 12 minutos, é correto afirmar que o candidato',['não pode caminhar','pode correr, caminhar e até parar, e depois prosseguir','tem duas tentativas','é informado do tempo restante pela banca','pode usar ajuda de outro candidato'],1,'Item 11.10.4.2, I. A tentativa é única e a banca não informa o tempo restante.'],
+ ['No shuttle run, o tempo máximo para os candidatos do sexo masculino é de',['10 segundos','11 segundos','12 segundos','13 segundos','14 segundos'],2,'Item 11.10.3.5: 12 s para homens e 14 s para mulheres.'],
+ ['Constitui causa de anulação da tentativa no shuttle run',['colocar o bloco no solo','jogar o bloco em vez de colocá-lo no solo','ultrapassar a linha com um dos pés','abaixar o centro de gravidade','correr na máxima velocidade'],1,'Item 11.10.3.4, a. Duas tentativas anuladas eliminam o candidato.'],
+ ['Se o candidato terminar a corrida de 12 minutos entre duas marcações da pista,',['vale a marcação imediatamente anterior','vale a marcação imediatamente à frente','o teste é anulado','faz-se a média das duas','vale a distância da volta anterior'],1,'Item 11.10.4.9: considera-se a marcação imediatamente à frente.'],
+ ['Imediatamente após os testes físicos, o candidato',['é dispensado','é submetido a coleta de urina para exame toxicológico','faz a prova discursiva','passa pela avaliação psicológica no mesmo local','recebe o resultado definitivo'],1,'Item 11.11.4. Resultado positivo elimina.'],
+ ['Sobre o atestado médico, é correto afirmar que',['pode conter restrições leves','não é aceito se contiver qualquer tipo de restrição','pode ser entregue depois do teste','basta a versão digital no celular','é dispensável para quem tem bom condicionamento'],1,'Item 11.5.1. O atestado digital deve ser impresso e o documento é entregue na identificação.']];
+let ans=st.qz||{};
+function drawQ(){$('qz').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button class="op ${ans[i]!=null?(j===q[2]?'c':(j===ans[i]?'w':'')):''}" data-q="${i}" data-o="${j}" ${ans[i]!=null?'disabled':''}><b>${'ABCDE'[j]}</b><span>${o}</span></button>`).join('')}<div class="fb" style="display:${ans[i]!=null?'block':'none'}">${ans[i]!=null?(ans[i]===q[2]?`<div class="okb"><b>Acertou! Ritmo de aprovado.</b> ${q[3]}</div>`:`<div class="alert"><b>Errou! Gabarito: ${'ABCDE'[q[2]]}.</b> ${q[3]}</div>`):''}</div></div>`).join('')+`<button class="sec" id="qrs" style="margin-top:14px">Refazer o quiz</button>`;
+ $('qz').querySelectorAll('.op').forEach(b=>b.onclick=()=>{ans[b.dataset.q]=+b.dataset.o;st.qz=ans;save();drawQ()});
+ $('qrs').onclick=()=>{ans={};st.qz=ans;save();drawQ()};
+ const n=Object.keys(ans).length;if(n===Q.length){const c=Q.filter((q,i)=>ans[i]===q[2]).length;$('qres').style.display='block';$('qres').innerHTML=`${c}/10 · ${c>=7?'<span style="color:var(--ok)">Você domina as regras do TAF!</span>':'<span style="color:var(--gold2)">Revise as regras e tente de novo.</span>'}`}else $('qres').style.display='none';}
+drawQ();
+}
+</script>
+</body>
+</html>

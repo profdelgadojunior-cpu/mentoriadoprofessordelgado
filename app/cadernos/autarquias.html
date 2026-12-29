@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="theme-color" content="#07090c">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autarquias · Direito Administrativo · Mentoria Delgado Júnior</title>
+<link rel="stylesheet" href="fontes.css">
+<style>
+:root{--bg:#07090c;--card:#11161d;--card2:#161d26;--line:#253040;--tx:#e9edf2;--mu:#93a1b3;--gold:#e0b341;--gold2:#f6d77a;--ok:#22c55e;--bad:#ef4444;--blue:#38bdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1a1406 0,transparent 60%),var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Inter,sans-serif;letter-spacing:.3px;text-transform:uppercase}
+h2{font-size:30px;margin:0 0 6px}
+h3{font-size:21px;margin:0 0 6px}
+.kick{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.mu{color:var(--mu)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:20px}
+header.card{display:flex;gap:18px;align-items:center}
+header h1{margin:2px 0;font-size:40px;line-height:1}
+header h1 span{color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,9,12,.93);backdrop-filter:blur(8px);margin:14px -16px;padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto}
+nav a{flex:none;color:var(--tx);text-decoration:none;font-size:13px;font-weight:600;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+nav a:hover{border-color:var(--gold);color:var(--gold2)}
+section{margin-top:34px;scroll-margin-top:70px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.law{border-left:4px solid var(--blue);background:#0b1520;border-radius:10px;padding:12px 14px;margin-top:12px}
+.alert{border-left:4px solid var(--bad);background:#1a0d0f;border-radius:10px;padding:12px 14px;margin-top:12px}
+.tip{border-left:4px solid var(--gold);background:#17130a;border-radius:10px;padding:12px 14px;margin-top:12px}
+.okb{border-left:4px solid var(--ok);background:#0b1710;border-radius:10px;padding:12px 14px;margin-top:12px}
+ul.cl{padding-left:20px;margin:8px 0}ul.cl li{margin:5px 0}
+.def{font-size:18px;border:1px solid var(--gold);background:#120e04;border-radius:14px;padding:16px 18px}
+.def b{color:var(--gold2)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--line);margin:0 6px 6px 0;background:#0b0f14}
+/* mapa */
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.map button{background:#0b0f14;border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:14px 10px;font:700 14px Inter,sans-serif;cursor:pointer;text-align:center}
+.map button span{display:block;font-size:26px;margin-bottom:4px}
+.map button.on{border-color:var(--gold);background:#17130a;color:var(--gold2)}
+#mapOut{margin-top:12px;min-height:90px}
+/* tabela */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold2);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+td:first-child{font-weight:700;color:var(--mu)}
+tr.hl td{background:#17130a}
+/* faq */
+details{background:#0b0f14;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+summary{cursor:pointer;padding:13px 14px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"＋";color:var(--gold);margin-right:8px}
+details[open] summary:before{content:"－"}
+details div{padding:0 14px 14px}
+/* jogo */
+.gm{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.ent{font:800 34px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--gold2)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button.b{font:700 15px Inter,sans-serif;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:var(--gold);color:#140f02}
+button.s{background:#1c2430;color:var(--tx);border:1px solid var(--line)}
+/* flash */
+.fc{perspective:900px;height:170px;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.fl .in{transform:rotateY(180deg)}
+.fc .fa,.fc .fb2{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line)}
+.fc .fa{background:#0b0f14;font-weight:700}
+.fc .fb2{background:#17130a;border-color:var(--gold);transform:rotateY(180deg);font-size:14px}
+@media (prefers-reduced-motion:reduce){.fc .in{transition:none}}
+/* quiz */
+.q{margin-top:16px}
+.op{display:flex;gap:10px;width:100%;text-align:left;background:#0b0f14;color:var(--tx);border:1px solid var(--line);margin-top:8px;font:500 15px Inter,sans-serif;padding:11px 12px;border-radius:12px;cursor:pointer}
+.op b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1c2430;font-size:13px}
+.op.c{border-color:var(--ok);background:#0b1710}.op.c b{background:var(--ok);color:#000}
+.op.w{border-color:var(--bad);background:#1a0d0f}.op.w b{background:var(--bad)}
+.verdict{font:800 26px "Barlow Condensed","Arial Narrow",sans-serif;text-align:center;padding:12px;border-radius:12px;margin-top:14px;background:#0b0f14}
+footer{margin-top:40px;text-align:center;color:var(--mu);font-size:13px}
+@media(max-width:700px){header h1{font-size:30px}}
+</style>
+</head>
+<body><a href="../" style="display:block;background:#07090c;border-bottom:3px solid #ffd028;color:#ffd028;font:700 16px/1 Inter,system-ui,sans-serif;padding:16px;text-decoration:none">← Voltar à Plataforma da Mentoria</a>
+<div class="wrap">
+<header class="card">
+ <svg width="64" height="72" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 59 13v20c0 18-12 30-27 36C17 63 5 51 5 33V13z" fill="#120e04" stroke="#e0b341" stroke-width="3"/><path d="m32 20 4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L32 43.6l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z" fill="#e0b341"/></svg>
+ <div>
+  <div class="kick">Direito Administrativo · Administração Indireta</div>
+  <h1>Autarquias <span>· sem dúvidas</span></h1>
+  <div class="mu">Mentoria Delgado Júnior · Oficial Investigador PC-TO · banca Cebraspe · atualizado em dezembro de 2026</div>
+ </div>
+</header>
+
+<nav>
+ <a href="#conceito">Conceito</a><a href="#mapa">Mapa interativo</a><a href="#especies">Espécies</a><a href="#comparativo">Comparativo</a><a href="#jogo">É autarquia?</a><a href="#duvidas">Dúvidas</a><a href="#flash">Flashcards</a><a href="#quiz">Questões</a>
+</nav>
+
+<section id="conceito">
+ <div class="kick">Ponto de partida</div>
+ <h2>O que é autarquia?</h2>
+ <div class="def">Autarquia é uma <b>pessoa jurídica de direito público</b>, <b>criada por lei específica</b>, integrante da <b>Administração Indireta</b>, com patrimônio e receita próprios, para executar <b>atividades típicas de Estado</b> de forma descentralizada.</div>
+ <div class="law"><b>⚖️ Fundamento legal:</b> o Decreto-Lei nº 200/1967, art. 5º, I, define a autarquia como o serviço autônomo, criado por lei, com personalidade jurídica, patrimônio e receita próprios, para executar atividades típicas da Administração Pública que requeiram, para seu melhor funcionamento, gestão administrativa e financeira descentralizada.</div>
+ <div class="grid g3" style="margin-top:14px">
+  <div class="card"><h3>🧩 Descentralização</h3>O Estado cria outra pessoa e transfere a ela, por lei, a titularidade e a execução do serviço: é a <b>descentralização por outorga</b> (ou por serviços).</div>
+  <div class="card"><h3>🔗 Vinculação, não hierarquia</h3>A autarquia é <b>vinculada</b> ao ente que a criou, que exerce <b>controle finalístico</b> (tutela ou supervisão ministerial). Não há subordinação hierárquica.</div>
+  <div class="card"><h3>🏛️ Quase o próprio Estado</h3>Por ser de direito público, a autarquia tem praticamente as mesmas prerrogativas e restrições do ente político que a criou.</div>
+ </div>
+ <div class="tip"><b>🧠 Dica do Professor Delgado Júnior:</b> pense na autarquia como um "pedaço do Estado com CNPJ próprio". Ela faz o que o Estado faria, com os mesmos privilégios e as mesmas amarras.</div>
+</section>
+
+<section id="mapa">
+ <div class="kick">Clique em cada tema</div>
+ <h2>Mapa interativo do regime jurídico</h2>
+ <div class="map" id="mapBtns"></div>
+ <div class="card" id="mapOut"></div>
+</section>
+
+<section id="especies">
+ <div class="kick">Classificação</div>
+ <h2>Espécies de autarquia</h2>
+ <div class="grid g2">
+  <div class="card"><h3>Comuns</h3>Seguem o regime geral. Ex.: <b>INSS</b>, <b>IBAMA</b>, <b>INCRA</b>; nos estados, em regra, os <b>DETRANs</b>.</div>
+  <div class="card"><h3>De regime especial</h3>A lei lhes dá mais autonomia. Ex.: <b>agências reguladoras</b> (ANATEL, ANVISA, ANEEL), cujos dirigentes têm <b>mandato fixo de 5 anos, vedada a recondução</b> (Lei nº 9.986/2000, com a redação da Lei nº 13.848/2019); universidades públicas; o <b>Banco Central</b>, autarquia de natureza especial com autonomia definida pela LC nº 179/2021.</div>
+  <div class="card"><h3>Fundacionais</h3>As <b>fundações públicas de direito público</b> são tratadas pelo STF como espécie do gênero autarquia ("autarquias fundacionais").</div>
+  <div class="card"><h3>Associações públicas</h3>Consórcios públicos com personalidade de direito público (Lei nº 11.107/2005) têm natureza autárquica e integram a Administração Indireta de <b>todos</b> os entes consorciados.</div>
+  <div class="card"><h3>Conselhos profissionais</h3>CRM, CREA, CRC e outros têm natureza autárquica (STF, ADI 1.717): exercem poder de polícia sobre a profissão. <b>Exceção: a OAB</b>, que o STF (ADI 3.026) considera serviço público independente, sem vínculo com a Administração.</div>
+  <div class="card"><h3>Agência executiva</h3><b>Não é nova espécie</b>: é uma <b>qualificação</b> dada pelo Poder Executivo a autarquia ou fundação que tenha plano estratégico de reestruturação e celebre <b>contrato de gestão</b> (Lei nº 9.649/1998, art. 51).</div>
+ </div>
+ <div class="alert"><b>🚨 Atenção à pegadinha:</b> agência <b>reguladora</b> é autarquia de regime especial criada por lei; agência <b>executiva</b> é apenas um título concedido por ato do Executivo a uma autarquia ou fundação já existente.</div>
+</section>
+
+<section id="comparativo">
+ <div class="kick">Quadro de revisão</div>
+ <h2>Autarquia x demais entidades da Administração Indireta</h2>
+ <div class="card tw">
+  <table>
+   <thead><tr><th>Critério</th><th>Autarquia</th><th>Fundação pública</th><th>Empresa pública</th><th>Sociedade de economia mista</th></tr></thead>
+   <tbody>
+    <tr class="hl"><td>Personalidade</td><td>Direito público</td><td>Direito público ou privado</td><td>Direito privado</td><td>Direito privado</td></tr>
+    <tr><td>Criação</td><td><b>Lei específica cria</b></td><td>Direito público: lei cria · Direito privado: lei autoriza</td><td>Lei autoriza + registro</td><td>Lei autoriza + registro</td></tr>
+    <tr><td>Capital / forma</td><td>Patrimônio público</td><td>Patrimônio público afetado a um fim</td><td>100% público · qualquer forma societária</td><td>Maioria votante pública · sempre S.A.</td></tr>
+    <tr><td>Bens</td><td>Públicos</td><td>Públicos (se de direito público)</td><td>Privados (com proteção se afetados a serviço público)</td><td>Privados (idem)</td></tr>
+    <tr><td>Foro (esfera federal)</td><td>Justiça Federal</td><td>Justiça Federal</td><td>Justiça Federal</td><td><b>Justiça Estadual</b></td></tr>
+    <tr><td>Atividade</td><td>Típica de Estado</td><td>Social, sem fins lucrativos</td><td>Serviço público ou atividade econômica</td><td>Serviço público ou atividade econômica</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="tip"><b>🎯 Foco na prova:</b> "lei <b>cria</b>" autarquia; "lei <b>autoriza</b> a instituição" de empresa pública, sociedade de economia mista e fundação (CF, art. 37, XIX).</div>
+</section>
+
+<section id="jogo">
+ <div class="kick">Desafio rápido</div>
+ <h2>É autarquia ou não?</h2>
+ <div class="card gm">
+  <div class="mu" id="gCount"></div>
+  <div class="ent" id="gEnt"></div>
+  <div class="btns"><button class="b" id="gSim">É autarquia</button><button class="b s" id="gNao">Não é</button></div>
+  <div id="gFb" style="max-width:640px"></div>
+  <button class="b s" id="gNext" style="display:none">Próxima ➜</button>
+ </div>
+</section>
+
+<section id="duvidas">
+ <div class="kick">Tire suas dúvidas</div>
+ <h2>Perguntas que os alunos mais fazem</h2>
+ <div id="faq"></div>
+</section>
+
+<section id="flash">
+ <div class="kick">Toque para virar</div>
+ <h2>Flashcards</h2>
+ <div class="grid g3" id="cards"></div>
+</section>
+
+<section id="quiz">
+ <div class="kick">Questões inéditas · estilo Cebraspe</div>
+ <h2>Treine agora</h2>
+ <div class="card"><div id="qz"></div><div id="qres" class="verdict" style="display:none"></div></div>
+</section>
+
+<footer>
+ Mentoria Delgado Júnior · @prof.delgadojunior_oficial · Caderno Digital 2027 · Polícia Civil do Tocantins<br>
+ Questões inéditas, elaboradas para estudo. Material sem caráter oficial e sem vínculo com a Polícia Civil do Tocantins ou com o Cebraspe.
+</footer>
+</div>
+
+<script>
+{
+const KEY='mentoria-autarquia';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+/* MAPA */
+const M=[
+['📜','Criação e extinção',`<ul class="cl"><li>Criada diretamente por <b>lei específica</b> (CF, art. 37, XIX): lei ordinária que trate só da autarquia.</li><li>A personalidade jurídica nasce com a <b>vigência da lei</b>; <b>não há registro</b> em cartório ou junta comercial.</li><li>Na esfera federal, a iniciativa da lei é privativa do <b>Presidente da República</b> (art. 61, §1º, II, "e"); por simetria, dos Governadores e Prefeitos.</li><li>A <b>extinção</b> também depende de lei (paralelismo das formas). A organização interna pode ser feita por <b>decreto</b>.</li></ul><div class="alert"><b>🚨 Pegadinha:</b> decreto não cria nem extingue autarquia.</div>`],
+['🎯','Finalidade',`<ul class="cl"><li>Executa <b>atividades típicas de Estado</b>: serviços públicos, fiscalização, regulação e poder de polícia.</li><li><b>Não</b> se destina à exploração de atividade econômica com fins lucrativos; para isso existem as empresas estatais.</li><li>Pode exercer <b>poder de polícia</b> com aplicação de sanções, como fazem o IBAMA e os DETRANs.</li><li>Rege-se pelo <b>princípio da especialidade</b>: só atua nas finalidades previstas na lei de criação.</li></ul>`],
+['🏠','Regime de bens',`<ul class="cl"><li>Os bens das autarquias são <b>bens públicos</b> (Código Civil, art. 98).</li><li><b>Impenhoráveis</b>: dívidas judiciais são pagas por <b>precatório</b> ou RPV (CF, art. 100).</li><li><b>Imprescritíveis</b>: não podem ser adquiridos por usucapião (CF, arts. 183, §3º, e 191, parágrafo único; Súmula 340 do STF).</li><li><b>Alienabilidade condicionada</b>: só podem ser vendidos se desafetados, com autorização legal (para imóveis), avaliação e licitação.</li><li><b>Não oneráveis</b>: não podem ser dados em penhor ou hipoteca.</li></ul>`],
+['📑','Contratos e licitação',`<ul class="cl"><li>Devem <b>licitar</b>: a Lei nº 14.133/2021 aplica-se às administrações diretas, <b>autárquicas</b> e fundacionais (art. 1º, I).</li><li>Celebram <b>contratos administrativos</b>, com cláusulas exorbitantes (alteração e rescisão unilateral, fiscalização, aplicação de sanções).</li><li>Podem celebrar também contratos regidos predominantemente pelo direito privado (por exemplo, locação em que figurem como locatárias), sem perder as regras de direito público aplicáveis.</li></ul>`],
+['👥','Pessoal',`<ul class="cl"><li>Ingresso por <b>concurso público</b> (CF, art. 37, II).</li><li>Aplicam-se o teto remuneratório e a vedação de acumulação de cargos (art. 37, XI e XVII).</li><li>Historicamente, o regime adotado é o <b>estatutário</b>. Em 6/11/2024, no julgamento da <b>ADI 2.135</b>, o STF validou a redação dada pela EC nº 19/1998 ao art. 39, que <b>não exige regime jurídico único</b>, com efeitos apenas daí para a frente (ex nunc). Assim, a lei de cada ente pode prever também o regime de emprego público (CLT) para novas admissões.</li></ul><div class="tip"><b>🎯 Atualização:</b> questões antigas afirmavam a obrigatoriedade do regime jurídico único; após a ADI 2.135, essa afirmação está desatualizada.</div>`],
+['🧭','Administração e controle',`<ul class="cl"><li>Dirigentes nomeados, em regra, pelo <b>Chefe do Executivo</b>. A lei pode exigir aprovação prévia do Senado (CF, art. 52, III, "f"), como ocorre com o Banco Central e as agências reguladoras federais.</li><li><b>Controle finalístico (tutela)</b> pelo ente criador, nos limites da lei. Recurso hierárquico <b>impróprio</b> contra decisão da autarquia só cabe se a lei o previr.</li><li>Controle externo pelo Poder Legislativo com auxílio do <b>Tribunal de Contas</b>.</li><li>Praticam <b>atos administrativos</b>, com presunção de legitimidade e, quando a lei permite, autoexecutoriedade; seus dirigentes podem ser autoridade coatora em mandado de segurança.</li></ul>`],
+['🛡️','Privilégios (prerrogativas)',`<ul class="cl"><li><b>Imunidade tributária recíproca</b> sobre patrimônio, renda e serviços ligados às suas finalidades essenciais (CF, art. 150, §2º).</li><li><b>Prazo em dobro</b> para todas as manifestações processuais (CPC, art. 183), salvo prazo próprio previsto em lei.</li><li><b>Remessa necessária</b> das sentenças contrárias, observados os limites de valor (CPC, art. 496).</li><li>Pagamento de condenações por <b>precatório</b> ou RPV (CF, art. 100).</li><li><b>Prescrição quinquenal</b> das dívidas passivas (Decreto nº 20.910/1932, estendido às autarquias pelo Decreto-Lei nº 4.597/1942).</li><li>Cobrança de seus créditos por <b>inscrição em dívida ativa e execução fiscal</b> (Lei nº 6.830/1980).</li><li><b>Não se submete à falência</b>.</li></ul>`],
+['⚖️','Responsabilidade e foro',`<ul class="cl"><li>Responsabilidade civil <b>objetiva</b> pelos danos causados por seus agentes (CF, art. 37, §6º), com direito de regresso contra o agente em caso de dolo ou culpa.</li><li>O ente criador responde apenas <b>subsidiariamente</b>, se a autarquia não tiver recursos.</li><li>Autarquias <b>federais</b>: causas na <b>Justiça Federal</b> (CF, art. 109, I). Autarquias estaduais e municipais: Justiça Estadual (varas da Fazenda Pública).</li></ul>`]
+];
+$('mapBtns').innerHTML=M.map((m,i)=>`<button data-i="${i}"><span>${m[0]}</span>${m[1]}</button>`).join('');
+function showM(i){document.querySelectorAll('#mapBtns button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));$('mapOut').innerHTML=`<h3>${M[i][0]} ${M[i][1]}</h3>${M[i][2]}`}
+document.querySelectorAll('#mapBtns button').forEach(b=>b.onclick=()=>showM(+b.dataset.i));showM(0);
+
+/* JOGO */
+const G=[['INSS',1,'Autarquia federal responsável pelos benefícios previdenciários.'],['Petrobras',0,'Sociedade de economia mista: personalidade de direito privado.'],['IBAMA',1,'Autarquia federal ambiental, com poder de polícia.'],['Caixa Econômica Federal',0,'Empresa pública: personalidade de direito privado.'],['ANATEL',1,'Agência reguladora: autarquia de regime especial.'],['OAB',0,'Para o STF (ADI 3.026), é serviço público independente, sem vínculo com a Administração Indireta.'],['Conselho Regional de Medicina',1,'Conselho profissional: natureza autárquica (ADI 1.717).'],['Correios',0,'Empresa pública federal, embora preste serviço público.'],['Banco Central do Brasil',1,'Autarquia de natureza especial (LC nº 179/2021).'],['Banco do Brasil',0,'Sociedade de economia mista.']];
+let gi=0,gs=0;
+function gDraw(){if(gi>=G.length){$('gEnt').textContent=`${gs}/${G.length} acertos`;$('gCount').textContent='Fim do desafio';$('gFb').innerHTML=gs>=8?'<div class="okb">Excelente! Você identifica autarquias como um examinador.</div>':'<div class="tip">Revise as espécies e o quadro comparativo e tente de novo.</div>';$('gSim').style.display=$('gNao').style.display='none';$('gNext').style.display='inline-block';$('gNext').textContent='Recomeçar';return}
+ $('gSim').style.display=$('gNao').style.display='inline-block';$('gNext').style.display='none';$('gCount').textContent=`Entidade ${gi+1} de ${G.length}`;$('gEnt').textContent=G[gi][0];$('gFb').innerHTML=''}
+function gAns(v){const g=G[gi];const ok=v===g[1];if(ok)gs++;$('gFb').innerHTML=ok?`<div class="okb"><b>Acertou!</b> ${g[2]}</div>`:`<div class="alert"><b>Errou!</b> ${g[2]}</div>`;$('gSim').style.display=$('gNao').style.display='none';$('gNext').style.display='inline-block';$('gNext').textContent='Próxima ➜';gi++}
+$('gSim').onclick=()=>gAns(1);$('gNao').onclick=()=>gAns(0);$('gNext').onclick=()=>{if(gi>=G.length){gi=0;gs=0}gDraw()};gDraw();
+
+/* FAQ */
+const F=[
+['Autarquia tem lucro?','Não é sua finalidade. Ela pode cobrar taxas e preços públicos e ter receitas próprias, mas existe para prestar atividade típica de Estado, não para gerar lucro.'],
+['Qual a diferença entre descentralização e desconcentração?','Na <b>descentralização</b>, surge outra pessoa jurídica (a autarquia). Na <b>desconcentração</b>, a distribuição de competências ocorre dentro da mesma pessoa, criando órgãos sem personalidade (como uma delegacia dentro da Polícia Civil).'],
+['O ministério ou a secretaria podem dar ordens à autarquia?','Não, porque não há hierarquia. Há apenas controle finalístico (tutela), nos limites da lei, para verificar se a autarquia cumpre suas finalidades.'],
+['Posso penhorar um bem de autarquia em uma execução?','Não. Bens de autarquia são públicos e impenhoráveis; o pagamento de condenação judicial segue a ordem de precatórios ou a RPV.'],
+['Autarquia paga IPTU sobre o imóvel em que funciona?','Em regra, não: a imunidade recíproca alcança patrimônio, renda e serviços vinculados às finalidades essenciais da autarquia (CF, art. 150, §2º).'],
+['Autarquia pode ser criada por decreto?','Não. Exige lei específica (CF, art. 37, XIX). Decreto pode apenas organizar sua estrutura interna, nos limites da lei.'],
+['Quem responde se um servidor de autarquia causar dano a alguém?','A própria autarquia, objetivamente (CF, art. 37, §6º). O ente criador só responde de forma subsidiária. A autarquia pode depois cobrar o servidor, em regresso, se houver dolo ou culpa.'],
+['Os servidores de autarquia ainda têm de ser estatutários?','Desde o julgamento da ADI 2.135 (STF, 6/11/2024), o regime jurídico único deixou de ser obrigatório, com efeitos prospectivos. Cada ente pode, por lei, adotar o regime estatutário ou o celetista, mantido o concurso público.']];
+$('faq').innerHTML=F.map(f=>`<details><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join('');
+
+/* FLASH */
+const C=[['Como nasce a autarquia?','Por lei específica, que a cria diretamente, sem registro.'],['Natureza jurídica?','Pessoa jurídica de direito público interno.'],['Relação com o ente criador?','Vinculação com controle finalístico (tutela), sem hierarquia.'],['Bens das autarquias?','Públicos: impenhoráveis, imprescritíveis e de alienação condicionada.'],['Prazo processual?','Em dobro para todas as manifestações (CPC, art. 183).'],['Foro das autarquias federais?','Justiça Federal (CF, art. 109, I).'],['Agência executiva é espécie de autarquia?','Não: é qualificação dada a autarquia ou fundação com contrato de gestão.'],['Conselhos profissionais?','Natureza autárquica (ADI 1.717), exceto a OAB (ADI 3.026).'],['Prescrição das dívidas da autarquia?','Quinquenal (Decreto nº 20.910/1932 e DL nº 4.597/1942).']];
+$('cards').innerHTML=C.map(c=>`<div class="fc" tabindex="0"><div class="in"><div class="fa">${c[0]}</div><div class="fb2">${c[1]}</div></div></div>`).join('');
+document.querySelectorAll('.fc').forEach(c=>{c.onclick=()=>c.classList.toggle('fl');c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('fl')}}});
+
+/* QUIZ */
+const MOT=['Acertou! Ritmo de aprovado.','Isso! A vaga está mais perto.','Mandou bem, investigador!','Perfeito! Raciocínio de banca.','Acertou! Siga firme.'];
+const Q=[
+['A respeito da criação das autarquias, assinale a opção correta.',['São criadas por decreto do Chefe do Poder Executivo.','São criadas diretamente por lei específica, adquirindo personalidade jurídica com a vigência da lei.','Dependem de lei autorizativa e de registro dos atos constitutivos na junta comercial.','São criadas por lei complementar que defina sua área de atuação.','Podem ser criadas por resolução do Poder Legislativo.'],1,'CF, art. 37, XIX: a lei específica cria a autarquia; não há registro.','Autarquia: lei CRIA. Estatais: lei AUTORIZA.','Trocar "criar" por "autorizar" ou exigir registro.'],
+['Quanto à natureza jurídica, as autarquias são',['pessoas jurídicas de direito privado','órgãos públicos sem personalidade','pessoas jurídicas de direito público','entes despersonalizados da Administração Direta','sociedades empresárias de capital público'],2,'Integram a Administração Indireta com personalidade de direito público.','Autarquia = direito público.','Confundir autarquia com órgão.'],
+['A relação entre a autarquia e o ente que a criou caracteriza-se por',['subordinação hierárquica','vinculação, com controle finalístico','total independência, sem qualquer controle','delegação por contrato','concentração administrativa'],1,'Há tutela (supervisão ministerial), não hierarquia.','Vincula, não subordina.','Afirmar hierarquia.'],
+['Os bens pertencentes às autarquias',['são penhoráveis em execução comum','podem ser adquiridos por usucapião após 15 anos','são bens públicos, impenhoráveis e imprescritíveis','são bens privados afetados ao serviço público','podem ser livremente alienados pelo dirigente'],2,'CC, art. 98; CF, arts. 100, 183, §3º, e 191.','Bem de autarquia = bem público.','Admitir usucapião ou penhora.'],
+['No processo civil, as autarquias gozam de',['prazo em quádruplo para contestar','prazo em dobro para todas as suas manifestações processuais','prazos simples, como os particulares','prazo em dobro apenas para recorrer','dispensa total de prazos'],1,'CPC, art. 183.','CPC/2015: dobro para tudo.','Usar a regra antiga do CPC/1973 (quádruplo para contestar).'],
+['Uma autarquia federal que deseje adquirir equipamentos de informática deverá, em regra,',['contratar livremente, por ser entidade autônoma','realizar licitação, pois se submete à Lei nº 14.133/2021','seguir apenas o regulamento próprio de compras das estatais','obter autorização do Senado Federal','contratar por meio de empresa pública intermediária'],1,'Art. 1º, I, da Lei nº 14.133/2021.','Autarquia licita.','Aplicar a Lei nº 13.303/2016 (estatais).'],
+['A qualificação de agência executiva',['cria uma nova pessoa jurídica','é conferida a autarquia ou fundação que celebre contrato de gestão e tenha plano estratégico de reestruturação','é sinônimo de agência reguladora','depende de emenda constitucional','transforma a autarquia em empresa pública'],1,'Lei nº 9.649/1998, art. 51: é qualificação, não espécie nova.','Executiva = título + contrato de gestão.','Confundir com agência reguladora.'],
+['Segundo o STF, os conselhos de fiscalização profissional, como o CREA e o CRM,',['são entidades privadas sem vínculo com o Estado','possuem natureza autárquica, com exceção da OAB','são empresas públicas','são órgãos da Administração Direta','possuem natureza de sociedade de economia mista'],1,'ADI 1.717 (natureza autárquica) e ADI 3.026 (OAB como exceção).','Conselho = autarquia, menos a OAB.','Incluir a OAB.'],
+['Ação de indenização contra autarquia federal deve ser proposta na',['Justiça Estadual','Justiça Federal','Justiça do Trabalho, sempre','Justiça Militar','Justiça Eleitoral'],1,'CF, art. 109, I.','Autarquia federal = Justiça Federal.','Confundir com sociedade de economia mista (Justiça Estadual).'],
+['Após o julgamento de mérito da ADI 2.135 pelo STF, em novembro de 2024, quanto ao pessoal das autarquias, é correto afirmar que',['o regime jurídico único continua obrigatório','a adoção de regime jurídico único deixou de ser obrigatória, com efeitos prospectivos, mantida a exigência de concurso público','foi dispensado o concurso público','todos os servidores estatutários passaram ao regime celetista','as autarquias passaram a ser regidas exclusivamente pela CLT'],1,'O STF validou a EC nº 19/1998 no art. 39, com efeitos ex nunc.','Fim do RJU obrigatório, daqui para a frente.','Achar que mudou o regime de quem já era servidor.']
+];
+{let sd=2027;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;Q.forEach(q=>{const p=[0,1,2,3,4].map(i=>[R(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);q[1]=p.map(i=>q[1][i]);q[2]=p.indexOf(q[2])})}
+let ans=st.qz||{};
+function drawQ(){$('qz').innerHTML=Q.map((q,i)=>{const a=ans[i];const done=a!=null;return `<div class="q"><b>QUESTÃO ${String(i+1).padStart(2,'0')}</b> <span class="mu">· inédita</span><br>${q[0]}${q[1].map((o,j)=>`<button class="op ${done?(j===q[2]?'c':(j===a?'w':'')):''}" data-q="${i}" data-o="${j}" ${done?'disabled':''}><b>${'ABCDE'[j]}</b><span>${o}</span></button>`).join('')}${done?(a===q[2]?`<div class="okb"><b>${MOT[i%MOT.length]}</b><br><b>Por que é a ${'ABCDE'[q[2]]}:</b> ${q[3]}<br><b>🧠 Macete:</b> ${q[4]}<br><b>🚨 Cuidado com o Cebraspe:</b> ${q[5]}</div>`:`<div class="alert"><b>Errou! Gabarito: ${'ABCDE'[q[2]]}.</b><br><b>Por que é a ${'ABCDE'[q[2]]}:</b> ${q[3]}<br><b>🧠 Macete:</b> ${q[4]}<br><b>🚨 Cuidado com o Cebraspe:</b> ${q[5]}</div>`):''}</div>`}).join('')+`<div style="text-align:center;margin-top:14px"><button class="b s" id="qrs">Refazer questões</button></div>`;
+ $('qz').querySelectorAll('.op').forEach(b=>b.onclick=()=>{ans[b.dataset.q]=+b.dataset.o;st.qz=ans;save();drawQ()});
+ $('qrs').onclick=()=>{ans={};st.qz=ans;save();drawQ()};
+ if(Object.keys(ans).length===Q.length){const c=Q.filter((q,i)=>ans[i]===q[2]).length;$('qres').style.display='block';$('qres').innerHTML=`${c}/10 · ${c>=7?'<span style="color:var(--ok)">Autarquia dominada!</span>':'<span style="color:var(--gold2)">Revise o mapa e tente de novo.</span>'}`}else $('qres').style.display='none'}
+drawQ();
+}
+</script>
+</body>
+</html>
