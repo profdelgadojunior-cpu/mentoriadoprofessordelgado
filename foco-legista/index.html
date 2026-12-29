@@ -5,7 +5,7 @@
 <title>Foco Legista · PC-TO</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Plano de estudos para Médico-Legista da Polícia Civil do Tocantins. Mentoria Prof. Delgado Junior.">
-<meta name="theme-color" content="#0c3d45">
+<meta name="theme-color" content="#0d1729">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
@@ -118,6 +118,24 @@ details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 
 .duas{grid-template-columns:1fr 1fr!important}.tb[aria-pressed=true]{background:var(--bt);color:var(--btx);border-color:var(--bt)}.tk{grid-template-columns:repeat(3,minmax(0,1fr))!important}.rfx h3,.card>h3{margin:16px 0 6px;font-size:1rem}.rfx ul,.card>h3+ul{padding-left:20px;margin:0}.rfx li,.card>h3+ul li{margin:6px 0;overflow-wrap:anywhere}.th h3{margin-top:20px}
 @media(max-width:480px){.th .tw table:has(tr>:nth-child(3):last-child){table-layout:fixed;width:100%;min-width:0}.th .tw table:has(tr>:nth-child(3):last-child) :is(td,th){padding:9px 7px;font-size:.88em;line-height:1.35;hyphens:auto;overflow-wrap:break-word;min-width:0}}
+
+/* ===== Visual operacional: noite, fita de isolamento e marcador de vestígio ===== */
+:root{--fita:#ffc61a;--noite:#0d1729;--hr:#17263f;--bg:#eef1f6;--card:#fff;--ink:#0f1b30;--mut:#4d5b74;--line:#cfd7e4;--pri:#1c4f9c;--pri2:#163f7d;--bt:#17325e;--btx:#fff;--soft:#e2e8f2;--hl:#ffe9a0}
+:root[data-theme=dark]{--hr:#182a47;--bg:#0d1729;--card:#15233c;--ink:#f1f5fc;--mut:#a9b8d1;--line:#2a3d5e;--pri:#ffd04a;--pri2:#ffdc78;--bt:#ffc61a;--btx:#101a2c;--soft:#20324f;--ok:#63d8a0;--oks:#12392f;--no:#ff9d98;--nos:#45202c;--am:#ffd27a;--ams:#3a3018;--hl:#5c4b12}
+.card,.hoje,.ob .hoje,.li,.gr,.btn.xl,.k4 .kpi{border-radius:10px}.btn,.chip,.box,.card.th .box,.op,.bx,.mes button,.sem i,.mp a{border-radius:8px}#tab{background:var(--card)}#tab a{border-radius:8px}#tab a[aria-current]{background:none;box-shadow:inset 0 3px 0 var(--bt);border-radius:0}
+.hoje,.ob .hoje{min-height:0;padding:20px 18px 18px;border-top:0}.hoje:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,#ffc61a 0 14px,#0a1120 14px 28px)}.hoje .dig{opacity:.55;top:14px;right:-46px;width:190px}.ob .dig{width:190px;right:-50px;top:14px}.hoje>*:not(.dig){position:relative}.hoje .hx{max-width:none;margin-top:6px}.hoje .hx h1{max-width:12em;font-size:2.05rem;line-height:1.08}.msg{margin:14px 0 0;color:#fff;font-size:1.06rem;line-height:1.45;max-width:34em}.msg small{display:block;color:#b9c7de;margin-top:6px;font-size:.92rem}
+.hnum{display:flex;gap:26px;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff2e}.hnum a{color:#fff;text-decoration:none}.hnum b{font:700 1.9rem/1 BSC,sans-serif;color:#ffd04a;font-variant-numeric:tabular-nums}.hnum span{display:block;font-size:.92rem;color:#d3def0;margin-top:4px}
+.clk{font:700 2.7rem/1 BSC,sans-serif;font-variant-numeric:tabular-nums;color:#ffd04a;margin:14px 0 4px!important}
+.fita{height:14px;border-radius:3px;background:var(--soft);overflow:hidden;margin:10px 0}.fita i{display:block;height:100%;min-width:0;background:repeating-linear-gradient(-45deg,#ffc61a 0 10px,#0a1120 10px 20px);transition:width .5s}
+.mrk{width:42px;height:38px;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);background:#ffc61a;color:#0a1120;display:grid;place-items:center;font:700 1.35rem/1 BSC,sans-serif;margin-top:14px}.mrk .ic{width:20px;height:20px;stroke-width:3}.ok .mrk{background:var(--ok)}.tl .hh{padding:3px 0 0;display:block;text-align:center;width:42px;font-size:.8rem}.tl .at a{border-top-color:transparent}
+.tmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.tmp a{display:grid;justify-items:center;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:8px;padding:10px 4px;min-height:62px}.tmp b{font:700 1.6rem/1 BSC,sans-serif}.tmp span{font-size:.88rem;color:var(--mut);margin-top:3px}
+.jan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.jan a{display:flex;align-items:center;gap:11px;min-height:64px;padding:10px 12px;border-radius:8px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.2}.jan .ic{width:26px;height:26px;color:var(--pri);flex:none}.jan small{display:block;font-weight:400;color:var(--mut);font-size:.86rem;margin-top:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:4px;background:var(--soft);padding:4px;border-radius:9px;margin:12px 0 14px}.seg button{border:0;background:none;color:var(--mut);font:600 .95rem Barlow,sans-serif;min-height:42px;border-radius:6px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--bt);color:var(--btx)}
+.pdt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pdt b{font:700 2.2rem/1 BSC,sans-serif;font-variant-numeric:tabular-nums}.pdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;margin-top:16px}.pdg b{display:block;font:700 1.45rem/1.1 BSC,sans-serif;font-variant-numeric:tabular-nums}.pdg span{font-size:.88rem;color:var(--mut)}.vd{margin:14px 0 0;font-weight:600}.reg{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:.95rem;color:var(--mut)}.reg b{color:var(--ink)}
+.fs i,.fs .c1,.fs .c2,.fs .c3{background:var(--bt)}.mes .pv{background:#ff6b57;color:#1a0805}
+#tab a:active,.jan a:active,.tmp a:active,.btn:active{transform:scale(.97)}@media(prefers-reduced-motion:reduce){.fita i{transition:none}#tab a:active,.jan a:active,.tmp a:active,.btn:active{transform:none}}:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+@media(max-width:350px){.jan small{display:none}}
+.hoje .dig{width:140px;right:-30px;top:16px;opacity:.7}.ob .hoje .dig{width:150px;right:-34px}.hoje .hx h1{max-width:9em}.pdg span{line-height:1.3;display:block}.tl .ps>span:first-child{border:0}
 </style>
 </head>
 <body>
