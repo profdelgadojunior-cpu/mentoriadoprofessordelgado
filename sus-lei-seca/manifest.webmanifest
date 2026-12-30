@@ -1,0 +1,31 @@
+{
+ "name": "Lei Seca do SUS",
+ "short_name": "Lei do SUS",
+ "description": "Lei nº 8.080/1990 na íntegra, com aulas em áudio e questões, para médicos legistas.",
+ "lang": "pt-BR",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0b6472",
+ "theme_color": "#0b6472",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-m512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
