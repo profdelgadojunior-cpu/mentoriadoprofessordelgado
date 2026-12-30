@@ -75,31 +75,31 @@ const t=document.getElementById('crtx'),b=document.getElementById('crbt'),p=()=>
 <div class="wrap">
 <header>
  <svg width="50" height="58" viewBox="0 0 56 64" aria-hidden="true"><path d="M28 2 52 11v20c0 15-10 26-24 31C14 57 4 46 4 31V11Z" fill="#1d1808" stroke="#e0b341" stroke-width="3"/><path d="m28 18 4.4 9 9.6 1.3-7 6.7 1.7 9.6L28 40l-8.7 4.6 1.7-9.6-7-6.7 9.6-1.3Z" fill="#e0b341"/></svg>
- <div><div class="k">Mentoria Delgado Júnior · PC-TO 2027</div><h1>Mapa Mental · Legislação Especial</h1><div class="mut">Lei nº 3.461/2019 (Estatuto) e Lei nº 2.887/2014 (PCCS dos Peritos Oficiais) · atualizado até dezembro de 2026</div></div>
+ <div><div class="k">Mentoria Delgado Júnior · PC-TO 2027</div><h1>Mapa Mental · Legislação Especial</h1><div class="mut">Lei nº 3.461/2019 (Estatuto) e Lei nº 14.735/2023 (Lei Orgânica Nacional) · atualizado até dezembro de 2026</div></div>
 </header>
 
 <div class="tools">
- <input id="q" type="search" placeholder="Buscar: posse, 70%, suspensão, perito…">
+ <input id="q" type="search" placeholder="Buscar: posse, 70%, suspensão, garantias…">
  <button class="chip" id="all">Abrir tudo</button>
  <button class="chip" id="rev">🧠 Modo revisão</button>
  <div style="flex-basis:100%"><span class="mut" id="pt"></span><div class="prog"><b id="pb"></b></div></div>
 </div>
 <div class="legend"><span><i style="background:var(--grn)"></i>Regra · cai na prova</span><span><i style="background:var(--red)"></i>Pegadinha</span><span><i style="background:var(--yel)"></i>Atenção</span><span><i style="background:var(--blue)"></i>Tema</span></div>
 
-<div class="root"><div class="k">Tema central</div><h2>⚖️ Legislação Especial PC-TO</h2><p class="mut">Item do edital: Estatuto + PCCS dos Peritos Oficiais</p></div>
+<div class="root"><div class="k">Tema central</div><h2>⚖️ Legislação Especial PC-TO</h2><p class="mut">Item do edital: Estatuto e Lei Orgânica Nacional das Polícias Civis</p></div>
 <div class="trunk"></div>
 <div class="laws" id="laws"></div>
 
 <div class="fut">💪 Você consegue chegar lá, futuro investigador policial!</div>
 
 <footer><b>Como usar:</b> toque em um ramo para abrir. No <b>modo revisão</b>, as palavras-chave ficam ocultas: tente lembrar e toque para conferir. Marque "Dominei" e acompanhe o progresso.<br><br>
-<b>Fontes:</b> Lei estadual nº 3.461/2019, texto compilado da AL-TO, com as Leis nº 3.608/2019, 3.789/2021 e 4.653/2025 (DOE nº 6.795, de 11/4/2025) · Lei estadual nº 2.887/2014 (DOE nº 4.157, de 27/6/2014), texto compilado da AL-TO, com as Leis nº 3.174/2016, 3.370/2018, 3.371/2018, 3.906/2022, 4.671/2025, 4.948/2025 e 5.032/2026 – <a href="https://al.to.leg.br/arquivo/58971" target="_blank" rel="noopener">al.to.leg.br/arquivo/58971</a>.<br>
+<b>Fontes:</b> Lei estadual nº 3.461/2019, texto compilado da AL-TO, com as Leis nº 3.608/2019, 3.789/2021 e 4.653/2025 (DOE nº 6.795, de 11/4/2025) · Medida Provisória nº 39/2026 (DOE nº 7.205, de 17/12/2026) · Lei federal nº 14.735/2023.<br>
 Material da Mentoria Prof. Delgado Júnior (@prof.delgadojunior_oficial), sem caráter oficial e sem vínculo com a Polícia Civil do Tocantins. Em caso de divergência, prevalece o texto publicado no Diário Oficial.</footer>
 </div>
 
 <script>
 const D=[
-{lei:'Lei nº 3.461/2019 · Estatuto da Polícia Civil do TO', sub:'Atualizado pela Lei nº 4.653/2025', br:[
+{lei:'Lei nº 3.461/2019 · Estatuto da Polícia Civil do TO', sub:'Atualizado pela Lei nº 4.653/2025 e pela MP nº 39/2026', br:[
  {n:'Cargos e hierarquia',a:'arts. 1º a 4º',c:'#3b82f6',l:[
   ['r','Cargos efetivos (art. 2º)','<b>Delegado</b>, <b>oficial investigador</b>, <b>agente de necrotomia</b>, <b>papiloscopista</b>, <b>perito oficial</b> e apoio administrativo policial.'],
   ['r','Natureza policial (art. 3º)','Privativa dos incisos <b>I a V</b>; o apoio administrativo (VI) não é cargo policial.'],
@@ -108,6 +108,7 @@ const D=[
   ['p','Pegadinha','PDFs antigos ainda listam agente e escrivão. Vale a redação da <b>Lei nº 4.653/2025</b>.']]},
  {n:'Ingresso e estágio',a:'arts. 5º a 22',c:'#06b6d4',l:[
   ['r','Concurso','Validade de até <b>2 anos</b>, prorrogável uma vez. PcD: até <b>5%</b> das vagas. Delegado: provas e títulos com a <b>OAB</b>.'],
+  ['a','MP nº 39/2026','Nomeação e escolha da vaga pela <b>classificação final no concurso</b>. Curso de formação <b>exclusivamente eliminatório</b>.'],
   ['r','Posse','Até <b>30 dias</b> da publicação, prorrogáveis por mais <b>30</b>. Quem dá posse: <b>Secretário da Segurança Pública</b>.'],
   ['r','Exercício e jornada','Exercício em <b>15 dias</b> da posse; na remoção, <b>10 dias</b> com deslocamento. Jornada de até <b>40 h</b>, de 6 a 8 h por dia.'],
   ['r','Estágio probatório','<b>3 anos</b>, aprovação com média de <b>70%</b>. Reprova quem tiver mais de <b>45 faltas</b> intercaladas não justificadas.'],
@@ -150,36 +151,22 @@ const D=[
   ['a','Datas e prazos','Prazos em <b>dias corridos</b>. Dia do policial civil (TO): <b>21 de abril</b>.'],
   ['p','Pegadinha','A exceção aos dias corridos é a <b>reconsideração</b> (5 dias úteis).']]}
 ]},
-{lei:'Lei nº 2.887/2014 · PCCS dos Peritos Oficiais', sub:'Anexos alterados até a Lei nº 5.032/2026', br:[
- {n:'Objeto e conceitos',a:'arts. 1º a 5º',c:'#3b82f6',l:[
-  ['r','Objeto','Institui o <b>PCCS dos Peritos Oficiais</b>. Lei de <b>26/6/2014</b>, publicada e em vigor em <b>27/6/2014</b>.'],
-  ['r','Conceitos (art. 3º)','Subsídio: <b>parcela única</b>, salvo verbas indenizatórias. Referência: <b>letras</b>.'],
-  ['r','Função pericial (art. 4º)','<b>Hierarquia e disciplina</b>; serviço <b>essencial à persecução criminal</b>.'],
-  ['p','Pegadinha','Horizontal = <b>próxima referência, mesma classe</b>. Vertical = <b>próxima classe, mesma referência</b>.']]},
- {n:'O cargo de Perito Oficial',a:'Anexo I · arts. 14 a 17',c:'#06b6d4',l:[
-  ['r','Quantitativo','<b>309 cargos</b> (Lei nº 4.948/2025); antes, 284. Jornada de <b>40 h</b>.'],
-  ['r','Requisitos','<b>Curso superior</b> na área + <b>curso de formação</b> na área + <b>CNH</b>.'],
-  ['r','Atribuições','Laudos, preservação do local e coleta de vestígios na <b>cadeia de custódia</b>, sigilo, plantões e estatísticas periciais.'],
-  ['p','Pegadinha','<b>Perito Criminal</b> e <b>Médico Legista</b> foram extintos e enquadrados <b>automaticamente</b> como Perito Oficial.']]},
- {n:'Áreas periciais',a:'Anexo II · 15 áreas',c:'#10b981',l:[
-  ['r','As maiores','Área 15, <b>qualquer graduação</b>: <b>100</b> cargos. Área 14, <b>Medicina</b>: <b>92</b>.'],
-  ['r','Destaques','Área 3: <b>computação e mídias digitais</b>. Área 11: <b>Fonoaudiologia</b>. Área 12: <b>Odontologia</b>. Área 1: <b>Contábeis</b>.'],
-  ['a','A menor','Área 10, <b>Geologia e Minas</b> (garimpos): só <b>2</b> cargos.']]},
- {n:'Progressões',a:'arts. 6º e 7º',c:'#f59e0b',l:[
-  ['r','Regra geral','<b>Alternadas</b>, a <b>horizontal antes</b> da vertical; nunca juntas no mesmo exercício. Efeito financeiro no <b>mês seguinte</b> à habilitação.'],
-  ['r','Horizontal','<b>3 anos</b> na referência e média de pelo menos <b>70%</b> nas <b>duas últimas</b> avaliações (9 critérios).'],
-  ['r','Vertical','3 anos na classe + <b>merecimento do Conselho Superior</b> + curso de <b>aperfeiçoamento, especialização ou superior de polícia</b>.'],
-  ['a','Regras especiais','<b>6 anos</b> sem evolução → horizontal automática. Aprovado no estágio → referência <b>B</b>.']]},
- {n:'Vedações e interstício',a:'arts. 7º e 8º',c:'#ef4444',l:[
-  ['r','Vedações (art. 8º)','Mais de <b>5 faltas</b> injustificadas, <b>suspensão</b>, destituição em PAD, <b>estágio probatório</b>, cumprimento de pena, impedimento pelo Conselho Superior.'],
-  ['a','Não conta no interstício','Licença para <b>interesses particulares</b>, atividade política ou cônjuge; estudo; serviço <b>fora da segurança pública</b>.'],
-  ['r','Não prejudica','<b>Cargo em comissão</b> ou função de confiança na <b>segurança pública</b>.'],
-  ['p','Pegadinha','Perde a progressão o condenado por sentença <b>irrecorrível</b> em processo iniciado antes da evolução.']]},
- {n:'Gestão e transição',a:'arts. 9º a 18 · Anexo III',c:'#e0b341',l:[
-  ['r','Avaliação','Gerida pela <b>Secretaria da Administração</b> com a <b>Segurança Pública</b>; o <b>Conselho Superior</b> dirige as progressões.'],
-  ['r','Dispensa da avaliação','Perito em <b>mandato classista</b> ou <b>mandato eletivo</b>.'],
-  ['a','Tabelas','Referências de <b>A a L, sem K</b>; topo: <b>Classe Especial</b>. Valores atualizados pela <b>Lei nº 5.032/2026</b>.'],
-  ['r','Transição','Interstício contado de <b>1º/1/2014</b>; 2012-2013 <b>sem efeito financeiro</b>.']]}
+{lei:'Lei nº 14.735/2023 · Lei Orgânica Nacional das Polícias Civis', sub:'Item 2 do edital', br:[
+ {n:'Natureza e direção',a:'arts. 1º a 3º',c:'#3b82f6',l:[
+  ['r','O que são','Instituições <b>permanentes</b>, com funções <b>exclusivas e típicas de Estado</b>, integradas ao <b>Susp</b>.'],
+  ['r','Direção','<b>Delegado em atividade</b>, da <b>classe mais elevada</b>, nomeado pelo <b>governador</b>.'],
+  ['p','Pegadinha','A lei orgânica estadual é de iniciativa do <b>governador</b> e segue as normas gerais da União.']]},
+ {n:'Estrutura e chefia',a:'arts. 7º a 9º',c:'#10b981',l:[
+  ['r','Órgãos','<b>Delegacia-Geral</b>, <b>Conselho Superior</b>, <b>Corregedoria-Geral</b>, <b>Escola Superior</b> e unidades de execução, inteligência, técnico-científicas, apoio, saúde e tecnologia.'],
+  ['r','Conselho Superior','Presidido pelo <b>Delegado-Geral</b>, com representantes de <b>todos os cargos efetivos</b>.'],
+  ['p','Pegadinha','Não há <b>lista tríplice</b> para a escolha do Delegado-Geral.']]},
+ {n:'Cargos e ingresso',a:'arts. 19 a 23',c:'#f59e0b',l:[
+  ['r','Cargos','<b>Delegado</b>, <b>oficial investigador</b> e <b>perito oficial criminal</b>, este se a perícia integrar a polícia civil.'],
+  ['r','Escolaridade','Oficial investigador: <b>graduação em qualquer área</b>. Delegado: <b>Direito</b> e <b>3 anos</b> de atividade jurídica ou policial.']]},
+ {n:'Garantias e vedações',a:'arts. 30 a 47',c:'#e0b341',l:[
+  ['r','Garantias','<b>Porte de arma nacional</b>, mantido na aposentadoria. Carga não superior a <b>40 horas semanais</b>.'],
+  ['r','Vedação','Divulgar <b>técnicas de investigação</b> fora da esfera policial.'],
+  ['a','Data','<b>Dia Nacional da Polícia Civil</b>: 5 de abril.']]}
 ]}];
 const T={r:'✅ Cai na prova',p:'🚨 Pegadinha',a:'⚠️ Atenção'};
 let done={};try{done=JSON.parse(localStorage.getItem('mentoria-mapa-leg')||'{}')}catch(e){}
@@ -187,7 +174,7 @@ function save(){try{localStorage.setItem('mentoria-mapa-leg',JSON.stringify(done
 const total=D.reduce((a,x)=>a+x.br.length,0);
 function prog(){const n=Object.values(done).filter(Boolean).length;document.getElementById('pt').textContent=`Dominei ${n} de ${total} ramos`;document.getElementById('pb').style.width=(n/total*100)+'%';}
 const L=document.getElementById('laws');
-L.innerHTML=D.map((x,i)=>`<section class="law"><h3>${x.lei}</h3><div class="mut">${x.sub}</div>${x.br.map((b,j)=>{const id=i+'-'+j;return `<div class="br${done[id]?' done':''}" style="--c:${b.c}" data-id="${id}"><button class="node"><span class="ar">▶</span><b>${b.n}<small>${b.a}</small></b><span class="ok">✓ Dominei</span></button><div class="leaves">${b.l.map(f=>`<div class="lf ${f[0]}"><span class="t">${T[f[0]]}${f[1]==="Pegadinha"?"":" · "+f[1]}</span><span class="tx">${f[2]}</span></div>`).join('')}<div class="acts"><button class="chip dom">${done[id]?'Desmarcar':'✓ Dominei este ramo'}</button></div></div></div>`}).join('')}</section>`).join('');
+L.innerHTML=D.map((x,i)=>`<section class="law"><h3>${x.lei}</h3><div class="mut">${x.sub}</div>${x.br.map((b,j)=>{const id=(i?'n':i)+'-'+j;return `<div class="br${done[id]?' done':''}" style="--c:${b.c}" data-id="${id}"><button class="node"><span class="ar">▶</span><b>${b.n}<small>${b.a}</small></b><span class="ok">✓ Dominei</span></button><div class="leaves">${b.l.map(f=>`<div class="lf ${f[0]}"><span class="t">${T[f[0]]}${f[1]==="Pegadinha"?"":" · "+f[1]}</span><span class="tx">${f[2]}</span></div>`).join('')}<div class="acts"><button class="chip dom">${done[id]?'Desmarcar':'✓ Dominei este ramo'}</button></div></div></div>`}).join('')}</section>`).join('');
 L.querySelectorAll('.br').forEach(br=>{
  br.querySelector('.node').onclick=()=>br.classList.toggle('open');
  br.querySelector('.dom').onclick=e=>{const id=br.dataset.id;done[id]=!done[id];br.classList.toggle('done',done[id]);e.target.textContent=done[id]?'Desmarcar':'✓ Dominei este ramo';save();prog();};
