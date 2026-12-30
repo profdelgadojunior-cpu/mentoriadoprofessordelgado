@@ -4091,7 +4091,7 @@ const boot=(d,on)=>{ler();if(!guarda&&valido(d))S=migra(d);if(S.pronto&&!S.fila.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!U.ed&&!U.ses&&!U.ne&&!U.pb&&S.pronto&&U.aba==='hoje')pinta()});
 // voltar do celular troca de tela em vez de fechar; ao reabrir, retoma a última aba
 const ABK='rota-oficial-aba',ABY='rota-oficial-altura',GU=['aba','ler','mk','md','tr','tk','te','tod','tof','rea','ps','qd','tm'],onde=()=>JSON.stringify(Object.fromEntries([...GU.map(k=>[k,U[k]||0]),['ses',S.ses&&U.ses?1:0]]));
-const poe=o=>{for(const k of GU)U[k]=o[k]||0;if(!ABAS.some(x=>x[0]===U.aba))U.aba='hoje';const T=k=>k&&TOPS.includes(k)?k:0;U.ler=T(U.ler);U.mk=T(U.mk);U.tk=T(U.tk);if(U.md&&!DISC[U.md])U.md=0;if(U.tr&&!DISC[U.tr])U.tr=0;if(U.tof&&!FIG[U.tof])U.tof=0;U.ses=o.ses&&S.ses?1:0;U.reg=0};
+const poe=o=>{for(const k of GU)U[k]=o[k]||0;if(!ABAS.some(x=>x[0]===U.aba))U.aba='hoje';const T=k=>k&&TOPS.includes(k)?k:0;U.ler=T(U.ler);U.mk=T(U.mk);U.tk=T(U.tk);if(U.md&&!DISC[U.md])U.md=0;if(U.tr&&!DISC[U.tr])U.tr=0;if(U.tof&&!FIG[U.tof]&&!['fot','tmp','bnd'].includes(U.tof))U.tof=0;U.ses=o.ses&&S.ses?1:0;U.reg=0};
 function lembra(){if(!APP||!S.pronto)return;const o=onde();try{localStorage.setItem(ABK,o)}catch(e){}if(history.state!==o)history.pushState(o,'')}
 let tY=0;addEventListener('scroll',()=>{if(!APP||!S.pronto||$('#abre'))return;clearTimeout(tY);tY=setTimeout(()=>{try{localStorage.setItem(ABY,JSON.stringify([onde(),Math.round(scrollY)]))}catch(e){}},250)},{passive:true});
 const voltaY=()=>{try{const[o,y]=JSON.parse(localStorage.getItem(ABY));if(o===onde()&&y>60){const f=()=>scrollTo(0,y);f();setTimeout(f,350);setTimeout(f,1200)}}catch(e){}};
