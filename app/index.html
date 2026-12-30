@@ -3880,7 +3880,7 @@ const cAc=()=>!APP?'':`<section class="cx" id="cdm"><h2 style="margin-top:0">Có
 const mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')},AUDK=k=>AUD.find(a=>a.k===k);
 const SOM={el:APP?new Audio():null,a:null,vel:1};
 const somF=()=>AUD.filter(a=>(!U.ad||a.d===U.ad)&&(!U.at||a.tp===U.at));
-const somM=L=>Math.max(1,Math.round(L.reduce((x,a)=>x+a.s,0)*4/1024));
+const somM=L=>Math.max(1,Math.round(L.reduce((x,a)=>x+a.s,0)*6/1024));
 function somCx(){let c=$('#som');if(!SOM.a){c?.remove();document.body.classList.remove('som');return}if(!c){c=document.createElement('div');c.id='som';c.setAttribute('role','region');c.setAttribute('aria-label','Reprodutor de áudio');document.body.append(c);document.body.classList.add('som');
   c.innerHTML='<div class="r sp" style="flex-wrap:nowrap"><p id="somt"></p><button data-s="x" aria-label="Fechar o áudio">✕</button></div><input type="range" id="somr" min="0" max="1000" value="0" aria-label="Posição do áudio"><div class="r sp" style="flex-wrap:nowrap"><small id="somc"></small><div class="r" style="gap:6px;flex-wrap:nowrap"><button data-s="v" id="somv" aria-label="Velocidade"></button><button data-s="-" aria-label="Voltar 15 segundos">−15</button><button class="p" data-s="p" id="somp"></button><button data-s="+" aria-label="Avançar 15 segundos">+15</button></div></div>'}
  const e=SOM.el,a=SOM.a,D=e.duration||a.s;$('#somt').innerHTML=`<b>${esc(a.t)}</b><small>${NM(a.d)}, ${a.tp==='l'?'lei seca':'resumo'}</small>`;$('#somp').textContent=e.paused?'Ouvir':'Pausar';$('#somv').textContent=String(SOM.vel).replace('.',',')+'x';$('#somc').textContent=SOM.er||mmss(e.currentTime)+' de '+mmss(D);if(document.activeElement!==$('#somr'))$('#somr').value=1000*e.currentTime/D}
