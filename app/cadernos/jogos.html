@@ -198,7 +198,7 @@ function qShow(){
 }
 function qAns(j){
   if ($('cor')) $('cor').remove();
-  { const x = G.qs[G.k], c = x.o.indexOf(x.c), D = {penal:'PEN',proc:'PRO',hist:'HGT',geo:'HGT',leg:'LEG'}; if (j !== c) try { const d = D[x.d] || D[Object.keys(Q).find(k => Q[k].some(y => y.q === x.q))]; if (d) { const l = JSON.parse(localStorage.getItem('rota-erros-jogo') || '[]'); l.push({d, e:x.q, o:x.o, c, x:x.p || '', m:x.m || '', r:j < 0 ? undefined : j}); localStorage.setItem('rota-erros-jogo', JSON.stringify(l.slice(-300))); } } catch (e) {} }
+  { const x = G.qs[G.k], c = x.o.indexOf(x.c), D = {penal:'PEN',proc:'PRO',hist:'HIS',geo:'GEO',leg:'LEG'}; if (j !== c) try { const d = D[x.d] || D[Object.keys(Q).find(k => Q[k].some(y => y.q === x.q))]; if (d) { const l = JSON.parse(localStorage.getItem('rota-erros-jogo') || '[]'); l.push({d, e:x.q, o:x.o, c, x:x.p || '', m:x.m || '', r:j < 0 ? undefined : j}); localStorage.setItem('rota-erros-jogo', JSON.stringify(l.slice(-300))); } } catch (e) {} }
   stopT(); const x = G.qs[G.k], g = x.o.indexOf(x.c), ok = j === g;
   document.querySelectorAll('.op').forEach(b => { const n = +b.dataset.j; b.disabled = true; b.classList.add(n === g ? 'right' : n === j ? 'wrong' : 'dim'); });
   if (ok) { G.hits++; P.xp += 10; } else if (!G.fin) { G.lv--; lives(); }
