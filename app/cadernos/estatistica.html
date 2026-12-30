@@ -184,7 +184,20 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
 .fon ul{margin:6px 0 0;padding-left:18px}.fon li{margin:4px 0;color:var(--mut,#9aa6b5);font-size:14px}.fon a{color:var(--gold2,#F2C45A)}.fut{margin:16px auto 6px;max-width:560px;text-align:center;font:800 22px "Barlow Condensed","Arial Narrow",Inter,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:#F2C45A;background:linear-gradient(90deg,rgba(242,196,90,.08),rgba(242,196,90,.18),rgba(242,196,90,.08));border:1px solid rgba(242,196,90,.45);border-radius:14px;padding:12px 16px}
 .rcard table{width:100%;border-collapse:collapse;font-size:.92em;margin:8px 0}.rcard th,.rcard td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}.rcard th{color:#e0b341;font-size:.8em;text-transform:uppercase;letter-spacing:.05em}.rcard td:last-child{text-align:right;white-space:nowrap}</style>
 <style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
-</head><body><a href="../" style="display:block;background:#07090c;border-bottom:3px solid #ffd028;color:#ffd028;font:700 16px/1 Inter,system-ui,sans-serif;padding:16px;text-decoration:none">← Voltar à Plataforma da Mentoria</a><style>
+<style>.op.sel:not(.wrong):not(.right),.b.sel{border-color:#ffd028!important;box-shadow:0 0 0 2px #ffd028!important;background:#2a2410!important;color:#fff!important}.go#cor{margin-top:14px}#bCor{width:100%}#crbx+*{scroll-margin-top:70px}.qcard,.fb,#qBox{scroll-margin-top:70px}</style></head><body><a href="../" style="display:block;background:#07090c;border-bottom:3px solid #ffd028;color:#ffd028;font:700 16px/1 Inter,system-ui,sans-serif;padding:16px;text-decoration:none">← Voltar à Plataforma da Mentoria</a><div id="crbx" style="position:sticky;top:0;z-index:60;background:#07090c;border-bottom:1px solid #2c3644;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;color:#fff;font:600 15px Inter,system-ui,sans-serif"><span>Hoje <b id="crtx" style="font-size:20px;font-variant-numeric:tabular-nums;margin-left:6px"></b></span><button id="crbt" style="background:#1f62e0;color:#fff;border:0;border-radius:8px;padding:11px 16px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer"></button></div><script>{
+// Cronômetro único do dia: segue contando ao trocar de matéria, inclusive dentro dos cadernos
+const CR=(()=>{const K='rota-oficial-cron',LIM=72e5,dia=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let s={x:dia(Date.now()),ms:0,on:0,u:0,d:'',m:{},lg:[],sg:[],av:0};
+const ler=()=>{try{const x=JSON.parse(localStorage.getItem(K));if(x&&Array.isArray(x.lg)&&Array.isArray(x.sg)&&x.m)s=x}catch(e){}},por=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const vira=x=>{if(s.x!==x){s.x=x;s.ms=0;s.m={}}};
+function soma(a,b){const g=s.sg.at(-1);if(g&&a-g[1]<1500)g[1]=b;else s.sg.push([a,b]);s.sg=s.sg.slice(-300);
+ while(a<b){const n=new Date(a);n.setHours(24,0,0,0);const f=Math.min(b,+n),x=dia(a),d=s.d||'GER';vira(x);s.ms+=f-a;s.m[d]=(s.m[d]||0)+f-a;const l=s.lg.find(y=>y[0]===x&&y[1]===d);l?l[2]+=f-a:s.lg.push([x,d,f-a]);a=f}}
+function tick(){ler();const n=Date.now();if(s.on){const g=n-s.u;if(g>LIM){soma(s.u,s.u+LIM);s.on=0;s.av=1}else if(g>0)soma(s.u,n);s.u=n}vira(dia(n));por()}
+return{tick,liga(){tick();if(!s.on){s.on=1;s.u=Date.now();s.av=0;por()}},para(){tick();s.on=0;por()},troca(){s.on?this.para():this.liga()},mat(d){if(d&&d!==s.d){tick();s.d=d;por()}},
+ pega(){ler();const l=s.lg;s.lg=[];if(l.length)por();return l},contou:t=>s.sg.some(g=>t>=g[0]-1500&&t<=g[1]+6000),zera(){s={x:dia(Date.now()),ms:0,on:0,u:0,d:'',m:{},lg:[],sg:[],av:0};por()},
+ get on(){return!!s.on},get d(){return s.d},get av(){return s.av},get mats(){return s.m},ms:()=>s.ms+(s.on?Math.min(LIM,Math.max(0,Date.now()-s.u)):0),
+ txt(){const t=Math.floor(this.ms()/1000),z=n=>String(n).padStart(2,'0');return z(Math.floor(t/3600))+':'+z(Math.floor(t/60)%60)+':'+z(t%60)}}})();
+const t=document.getElementById('crtx'),b=document.getElementById('crbt'),p=()=>{t.textContent=CR.txt();b.textContent=CR.on?'Pausar':CR.ms()>999?'Continuar':'Iniciar'};let n=0;CR.tick();p();b.onclick=()=>{CR.troca();p()};setInterval(()=>{if(CR.on&&++n%5===0)CR.tick();p()},1000);addEventListener('pagehide',()=>CR.tick());addEventListener('pageshow',()=>{CR.tick();p()})}</script><style>
 .qnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .qnav .nb{flex:1 1 160px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#141A21;color:var(--txt);font:700 14px/1.2 Inter,system-ui,sans-serif;padding:10px 12px;cursor:pointer}
 .qnav .nb:disabled{opacity:.4;cursor:default}
@@ -386,9 +399,9 @@ function renderQ(){
   const x = S.e.q[S.order[S.k]]; navUpd();
   $('qBox').innerHTML = `<div class="qcard">${x.tx ? `<details class="txb" open><summary>📄 Texto-base · leia antes de responder</summary><div class="txc">${x.tx}</div></details>` : ''}<div class="meta"><span class="lv del">Múltipla escolha · Cebraspe</span><span class="pill">Questão ${S.k+1}</span><span class="tema">${esc(S.e.nome)}</span></div>
     <div class="q">${esc(x.q)}</div>
-    <div class="ops">${x.o.map((o,j)=>`<button class="op" data-j="${j}"><i>${L[j]}</i><span>${esc(o)}</span></button>`).join('')}</div>
+    <div class="ops">${x.o.map((o,j)=>`<button class="op" data-j="${j}"><i>${L[j]}</i><span>${esc(o)}</span></button>`).join('')}</div><div class="go" id="cor"><button class="btn" id="bCor" disabled>Corrigir</button></div>
     <div class="ined">Questão inédita · Mentoria Delgado Júnior</div><div id="fbBox"></div></div>`;
-  $('qBox').querySelectorAll('.op').forEach(b => b.onclick = () => answer(+b.dataset.j));
+  $('qBox').querySelectorAll('.op').forEach(b => b.onclick = () => {SEL=+b.dataset.j;document.querySelectorAll('.op').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});$('bCor').disabled=false}); let SEL = -1; $('bCor').onclick = () => { if (SEL >= 0) answer(SEL); };
 }
 function navUpd(){ const b = $('bPrev'); if (b) b.disabled = S.ans.length === 0; }
 function fbHTML(x, j, ok){
@@ -408,6 +421,7 @@ function reviewQ(i){
   $('qBox').scrollIntoView({block:'start'});
 }
 function answer(j){
+  if ($('cor')) $('cor').remove();
   const x = S.e.q[S.order[S.k]], ok = j === x.g;
   $('qBox').querySelectorAll('.op').forEach(b => { const n = +b.dataset.j; b.disabled = true; b.classList.add(n === x.g ? 'right' : n === j ? 'wrong' : 'dim'); });
   const src = x._a ? [x._a, x._i] : [S.e.id, S.order[S.k]], key = src[0] + ':' + src[1], now = Date.now();
